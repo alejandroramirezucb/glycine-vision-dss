@@ -36,12 +36,12 @@ Las métricas del segmentador provienen de `evaluacion_variantes_mseg.csv`, que 
 | Afirmación | Implementación |
 |---|---|
 | U-Net con codificador ResNet50, entrada 256 × 256, dos clases | `02_entrenamiento_segmentacion` |
-| Posprocesamiento por componentes conexas: se conserva la mayor y, además, las que tengan al menos el 15 % de su área | `backend/inference/segmenter.py` → `_largest_component`; `app/lib/infrastructure/tflite_segmenter.dart` → `_largestComponent`; replicado en `07`; prueba en `backend/tests/test_articulo.py` |
+| Posprocesamiento por componentes conexas: se conserva la mayor y, además, las que tengan al menos el 15 % de su área | `backend/inference/segmenter.py` → `_largest_component`; `app/lib/infrastructure/leaf_components.dart` → `largestComponent`; replicado en `07`; pruebas en `backend/tests/test_articulo.py` y `app/test/leaf_components_test.dart` |
 | M1: EfficientNetB1, 240 × 240, salida sigmoide | `03_entrenamiento_m1_estado_sanitario` |
 | M2: EfficientNetB0, 224 × 224, softmax de cinco clases | `04_entrenamiento_m2_patogeno` |
 | Doble entrada con codificador compartido | `build_dual()` en `03` y `04`; `backend/inference/classifier.py` |
 | La hoja aislada proviene del segmentador, no de umbrales HSV | `mseg_mask()` en `03` y `04`; `backend/inference/diagnosis.py` |
-| Shades-of-Gray, Minkowski p = 6, ganancia en [0.6, 1.6] | `chromatic_normalize()` en `02`–`05` y `07`; `backend/inference/preprocessor.py`; prueba en `backend/tests/test_articulo.py` |
+| Shades-of-Gray, Minkowski p = 6, ganancia en [0.6, 1.6] | `chromatic_normalize()` en `02`–`05` y `07`; `backend/inference/preprocessor.py`; `app/lib/infrastructure/shades_of_gray.dart`; pruebas en `backend/tests/test_articulo.py` y `app/test/shades_of_gray_test.dart` |
 | Misma normalización en entrenamiento e inferencia | `training/notebooks/*` y `backend/inference/preprocessor.py` |
 | Pérdida focal binaria con balanceo en M1 | `03_entrenamiento_m1_estado_sanitario` |
 | Entropía cruzada con suavizado de etiquetas en M2 | `04_entrenamiento_m2_patogeno` (`LABEL_SMOOTH = 0.05`) |
@@ -60,8 +60,8 @@ Las métricas del segmentador provienen de `evaluacion_variantes_mseg.csv`, que 
 | Configuración desplegada: segmentador int8, M1 int8, M2 float32 | `app/assets/models/`; `backend/inference/model_registry.py` |
 | Verificación de equivalencia entre Keras y TensorFlow Lite | `06_exportacion_tflite` |
 | Integración climática mediante Open-Meteo | `backend/services/climate.py`; `app/lib/infrastructure/open_meteo_client.dart` |
-| El clima desplaza el nivel de severidad un escalón | `app/lib/infrastructure/climate_severity_adjuster.dart` |
-| El clima adelanta o retrasa la ventana de aparición | `app/lib/infrastructure/onset_estimator_impl.dart` |
+| El clima desplaza el nivel de severidad un escalón | `app/lib/infrastructure/climate_rules.dart`; `app/lib/infrastructure/climate_severity_adjuster.dart` |
+| El clima adelanta o retrasa la ventana de aparición | `app/lib/infrastructure/climate_rules.dart`; `app/lib/infrastructure/onset_estimator_impl.dart` |
 | Verificación de incompatibilidades entre productos | `app/lib/infrastructure/incompatibility_checker.dart`; `app/assets/data/tratamientos.json` |
 | Des-cuantización con `scale` y `zero_point` reales del tensor | `backend/inference/quantization.py`; `app/lib/infrastructure/quantization.dart`; prueba en `backend/tests/test_articulo.py` |
 | Paridad de des-cuantización entre backend y el intérprete de referencia | `scripts/verificar_paridad.py` (desvío 0.000e+00 en los tres modelos) |

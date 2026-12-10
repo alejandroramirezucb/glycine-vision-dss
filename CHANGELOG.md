@@ -45,12 +45,15 @@ Respecto de la versión preliminar etiquetada como `v1.0-paper` el 2026-08-09:
 - El `README` enlaza el artículo por su DOI en lugar del manuscrito.
 - La integración continua fija Flutter 3.44.6 para que el análisis de la app no dependa de la última versión estable publicada.
 - La aplicación muestra "Clasificando afección foliar..." y "No se detectaron afecciones foliares", en lugar de hablar de enfermedades, porque una de las cinco categorías corresponde a daño por plagas o insectos.
+- El código de la aplicación se reorganiza en archivos de una sola responsabilidad: la normalización Shades-of-Gray, el filtrado de componentes conexas, la conversión a CIELab y las reglas climáticas quedan en funciones puras con pruebas en `app/test/`. El nivel de severidad y la ventana de aparición leen ahora las mismas reglas climáticas.
+- La justificación de una prioridad indica "urgencia elevada por el clima" solo cuando el clima sube el nivel de severidad; antes también lo indicaba cuando lo bajaba.
 
 ### Eliminado
 
 - `DoseCalculator` y `TreatmentDose`, que calculaban cantidades de producto por hectárea.
 - Los widgets `SeverityPanel` y `DiseaseSummaryBanner`, que no se referenciaban desde ninguna pantalla.
 - `paper/articulo-cientifico.docx` y `paper/articulo-cientifico.pdf`: el artículo publicado se consulta en la revista.
+- El campo "Área" de la pantalla de inicio, que no intervenía en ningún cálculo desde que se retiró la dosificación, y los datos de zonas y parches del resultado que la interfaz no mostraba.
 
 [No publicado]: https://github.com/alejandroramirezucb/glycine-vision-dss/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/alejandroramirezucb/glycine-vision-dss/releases/tag/v1.0.0
