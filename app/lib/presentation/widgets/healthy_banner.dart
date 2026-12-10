@@ -67,7 +67,7 @@ class _HealthyBannerState extends State<HealthyBanner>
                   ),
                   SizedBox(height: 2),
                   Text(
-                    'No se detectaron enfermedades. Continuar con monitoreo preventivo.',
+                    'No se detectaron afecciones foliares. Continuar con monitoreo preventivo.',
                     style: TextStyle(fontSize: 11, color: Color(0xFF2E7D32)),
                   ),
                 ],

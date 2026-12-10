@@ -319,7 +319,7 @@ class _LoadingFrame extends StatelessWidget {
 
   String get _label => switch (step) {
         DiagnosisStep.analyzing => 'Analizando imagen...',
-        DiagnosisStep.classifying => 'Clasificando enfermedades...',
+        DiagnosisStep.classifying => 'Clasificando afección foliar...',
         DiagnosisStep.fetching => 'Obteniendo datos climáticos...',
         _ => 'Procesando...',
       };
