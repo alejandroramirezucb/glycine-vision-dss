@@ -33,9 +33,9 @@ body:
     attributes:
       label: Cómo reproducirlo
       placeholder: |
-        1. Abrir la pantalla de diagnóstico
-        2. Capturar una hoja con fondo de suelo
-        3. La severidad se reporta como 100 %
+        1. En la pantalla de inicio, pulsar «Galería» y elegir la imagen
+        2. Pulsar «Diagnosticar»
+        3. Describir el resultado obtenido
     validations:
       required: true
 
@@ -46,7 +46,7 @@ body:
       description: Sistema operativo, versión de Flutter o de Python, y modelo de dispositivo si aplica.
       placeholder: |
         Android 14, Xiaomi 2203129G
-        Flutter 3.24.0, Dart 3.5.0
+        Flutter 3.44.6 o Python 3.12
     validations:
       required: true
 
