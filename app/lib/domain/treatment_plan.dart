@@ -19,14 +19,12 @@ class TreatmentPlan {
   final List<String> warnings;
   final String? applicationWindow;
   final String? climateGuidance;
-  final double fieldAreaHa;
 
   const TreatmentPlan({
     required this.priorities,
     required this.warnings,
     this.applicationWindow,
     this.climateGuidance,
-    this.fieldAreaHa = 1.0,
   });
 
   bool get isEmpty => priorities.isEmpty;

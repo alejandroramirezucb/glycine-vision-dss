@@ -22,8 +22,7 @@ class OpenMeteoClient implements ClimateRepository {
       final uri = Uri.parse(_base).replace(queryParameters: {
         'latitude': lat.toString(),
         'longitude': lon.toString(),
-        'current':
-            'temperature_2m,relative_humidity_2m,precipitation,dew_point_2m',
+        'current': 'temperature_2m,relative_humidity_2m,precipitation',
         'timezone': 'auto',
       });
       final res = await http.get(uri).timeout(const Duration(seconds: 5));
@@ -34,8 +33,6 @@ class OpenMeteoClient implements ClimateRepository {
         tempC: (cur['temperature_2m'] as num? ?? 0).toDouble(),
         humidity: (cur['relative_humidity_2m'] as num? ?? 0).toDouble(),
         precipMm: (cur['precipitation'] as num? ?? 0).toDouble(),
-        dewpointC: (cur['dew_point_2m'] as num? ?? 0).toDouble(),
-        fetchedAt: DateTime.now(),
       );
       _cache[key] = _CachedClimate(data, DateTime.now());
       return data;

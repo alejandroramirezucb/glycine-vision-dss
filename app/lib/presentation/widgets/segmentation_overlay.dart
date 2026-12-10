@@ -22,7 +22,6 @@ class _SegmentationOverlayState extends State<SegmentationOverlay> {
   static const int _maskSize = 256;
 
   ui.Image? _maskImage;
-  Uint8List? _lastMask;
 
   @override
   void initState() {
@@ -33,7 +32,7 @@ class _SegmentationOverlayState extends State<SegmentationOverlay> {
   @override
   void didUpdateWidget(SegmentationOverlay old) {
     super.didUpdateWidget(old);
-    if (!identical(widget.rgbaMask, _lastMask)) {
+    if (!identical(widget.rgbaMask, old.rgbaMask)) {
       _buildMaskImage(widget.rgbaMask);
     }
   }
@@ -45,7 +44,6 @@ class _SegmentationOverlayState extends State<SegmentationOverlay> {
   }
 
   void _buildMaskImage(Uint8List rgba) {
-    _lastMask = rgba;
     ui.decodeImageFromPixels(
       rgba,
       _maskSize,
@@ -66,47 +64,23 @@ class _SegmentationOverlayState extends State<SegmentationOverlay> {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (_, constraints) {
-      final w = constraints.maxWidth;
-      final h = widget.aspectRatio > 0 ? w / widget.aspectRatio : w;
-      return SizedBox(
-        width: w,
-        height: h,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            widget.imageChild,
-            if (_maskImage != null)
-              IgnorePointer(
-                child: CustomPaint(
-                  painter: _MaskPainter(_maskImage!),
-                ),
+    final mask = _maskImage;
+    return AspectRatio(
+      aspectRatio: widget.aspectRatio > 0 ? widget.aspectRatio : 1.0,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          widget.imageChild,
+          if (mask != null)
+            IgnorePointer(
+              child: RawImage(
+                image: mask,
+                fit: BoxFit.fill,
+                filterQuality: FilterQuality.none,
               ),
-          ],
-        ),
-      );
-    });
-  }
-}
-
-class _MaskPainter extends CustomPainter {
-  final ui.Image image;
-
-  _MaskPainter(this.image);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final src =
-        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble());
-    final dst = Rect.fromLTWH(0, 0, size.width, size.height);
-    canvas.drawImageRect(
-      image,
-      src,
-      dst,
-      Paint()..filterQuality = FilterQuality.none,
+            ),
+        ],
+      ),
     );
   }
-
-  @override
-  bool shouldRepaint(_MaskPainter old) => old.image != image;
 }

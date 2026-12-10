@@ -10,14 +10,10 @@ class LocalDiagnoser implements Diagnoser {
     required Object climateRepo,
     required Object onsetEstimator,
     Object? segmenter,
-    double healthGate = 0.35,
   });
 
   @override
   Future<DiagnoseResult> diagnose(XFile image,
-          {double? lat,
-          double? lon,
-          double fieldAreaHa = 1.0,
-          DateTime? onsetDate}) =>
+          {double? lat, double? lon, DateTime? onsetDate}) =>
       throw UnsupportedError('LocalDiagnoser no disponible en web');
 }

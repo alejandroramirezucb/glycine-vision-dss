@@ -10,8 +10,6 @@ class AppTheme {
   static const textPrimary = Color(0xFF0A3136);
   static const textMuted = Color(0xFF4E6A70);
   static const urgentCrit = Color(0xFFC0392B);
-  static const urgentHigh = Color(0xFFE67E22);
-  static const urgentMed = Color(0xFFF39C12);
 
   static const double radiusCard = 28.0;
   static const double radiusBtn = 24.0;
@@ -24,35 +22,25 @@ class AppTheme {
 
   static const Duration animFast = Duration(milliseconds: 120);
   static const Duration animNormal = Duration(milliseconds: 280);
-  static const Duration animSlow = Duration(milliseconds: 450);
   static const Duration staggerDelay = Duration(milliseconds: 80);
   static const Curve easeOutCurve = Curves.easeOut;
-  static const Curve springCurve = Curves.elasticOut;
 
-  static const Color sevMinima = Color(0xFF2E9E7A);
-  static const Color sevLeve = Color(0xFFC9A227);
-  static const Color sevModerada = Color(0xFFE08A1E);
-  static const Color sevSevera = Color(0xFFCF5A2A);
-  static const Color sevCritica = Color(0xFFB23A2E);
+  static const Color _sevMinima = Color(0xFF2E9E7A);
+  static const Color _sevLeve = Color(0xFFC9A227);
+  static const Color _sevModerada = Color(0xFFE08A1E);
+  static const Color _sevSevera = Color(0xFFCF5A2A);
+  static const Color _sevCritica = Color(0xFFB23A2E);
 
   static const Map<String, Color> _severityLevelColors = {
-    'critica': sevCritica,
-    'severa': sevSevera,
-    'moderada': sevModerada,
-    'leve': sevLeve,
-    'minima': sevMinima,
+    'critica': _sevCritica,
+    'severa': _sevSevera,
+    'moderada': _sevModerada,
+    'leve': _sevLeve,
+    'minima': _sevMinima,
   };
 
   static Color severityLevelColor(String level) =>
-      _severityLevelColors[level.toLowerCase()] ?? sevMinima;
-
-  static Color severityPctColor(double pct) {
-    if (pct < 5) return sevMinima;
-    if (pct < 15) return sevLeve;
-    if (pct < 35) return sevModerada;
-    if (pct < 60) return sevSevera;
-    return sevCritica;
-  }
+      _severityLevelColors[level.toLowerCase()] ?? _sevMinima;
 
   static BoxDecoration cardDecoration() => BoxDecoration(
         color: bgCard,
@@ -69,32 +57,6 @@ class AppTheme {
             offset: Offset(0, 1),
           ),
         ],
-      );
-
-  static ButtonStyle elevatedButtonStyle(Color bgColor) =>
-      ElevatedButton.styleFrom(
-        backgroundColor: bgColor,
-        foregroundColor: Colors.white,
-        disabledBackgroundColor: bgColor.withValues(alpha: 0.45),
-        disabledForegroundColor: Colors.white.withValues(alpha: 0.9),
-        elevation: 0,
-        shadowColor: Colors.transparent,
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(radiusBtn)),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
-        minimumSize: const Size(double.infinity, btnHeight),
-      );
-
-  static ButtonStyle headerButtonStyle(Color bgColor) =>
-      ElevatedButton.styleFrom(
-        backgroundColor: bgColor,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        shadowColor: Colors.transparent,
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(radiusBtn)),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
-        minimumSize: const Size(0, 34),
       );
 
   static ThemeData themeData() => ThemeData(

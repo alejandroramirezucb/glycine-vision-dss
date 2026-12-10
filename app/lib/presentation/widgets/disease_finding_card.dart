@@ -3,6 +3,8 @@ import '../../domain/disease_finding.dart';
 import '../label_names.dart';
 import '../pathogen_colors.dart';
 import '../theme.dart';
+import 'finding/finding_header.dart';
+import 'finding/severity_bar.dart';
 import 'glass_card.dart';
 
 class DiseaseFindingCard extends StatelessWidget {
@@ -18,130 +20,17 @@ class DiseaseFindingCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _Header(
+          FindingHeader(
             label: labelToEs(finding.pathogenClass),
             accent: accent,
             severityLevel: finding.severityLevel,
           ),
           const SizedBox(height: 12),
-          _SeverityBar(percent: finding.avgSeverityPct, color: severityColor),
+          SeverityBar(percent: finding.avgSeverityPct, color: severityColor),
           const SizedBox(height: 12),
           _Confidence(probability: finding.avgProbability, accent: accent),
         ],
       ),
-    );
-  }
-}
-
-class _Header extends StatelessWidget {
-  final String label;
-  final Color accent;
-  final String severityLevel;
-
-  const _Header({
-    required this.label,
-    required this.accent,
-    required this.severityLevel,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final badgeColor = AppTheme.severityLevelColor(severityLevel);
-    final isLightBadge = severityLevel.toLowerCase() == 'leve';
-    return Row(
-      children: [
-        Container(
-          width: 4,
-          height: 22,
-          decoration: BoxDecoration(
-            color: accent,
-            borderRadius: BorderRadius.circular(2),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
-              color: accent,
-              letterSpacing: -0.2,
-            ),
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-          decoration: BoxDecoration(
-            color: badgeColor,
-            borderRadius: BorderRadius.circular(AppTheme.radiusBadge),
-          ),
-          child: Text(
-            severityToEs(severityLevel).toUpperCase(),
-            style: TextStyle(
-              fontSize: 9,
-              fontWeight: FontWeight.w800,
-              color: isLightBadge ? Colors.black87 : Colors.white,
-              letterSpacing: 0.5,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _SeverityBar extends StatelessWidget {
-  final double percent;
-  final Color color;
-
-  const _SeverityBar({required this.percent, required this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    final clamped = percent.clamp(0.0, 100.0);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            const Text(
-              'Severidad promedio',
-              style: TextStyle(fontSize: 11, color: AppTheme.textMuted),
-            ),
-            const Spacer(),
-            Text(
-              '${clamped.toStringAsFixed(1)}%',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: color,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 5),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(4),
-          child: Container(
-            height: 8,
-            decoration: BoxDecoration(
-              color: AppTheme.border,
-              borderRadius: BorderRadius.circular(4),
-            ),
-            child: FractionallySizedBox(
-              widthFactor: clamped / 100,
-              alignment: Alignment.centerLeft,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: color,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

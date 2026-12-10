@@ -6,7 +6,6 @@ abstract class Diagnoser {
     XFile image, {
     double? lat,
     double? lon,
-    double fieldAreaHa = 1.0,
     DateTime? onsetDate,
   });
 }

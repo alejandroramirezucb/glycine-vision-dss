@@ -1,5 +1,5 @@
 import 'dart:typed_data';
-import '../domain/zone.dart';
+import '../domain/active_disease.dart';
 
 class DiseaseColorizer {
   static const int _maskSize = 256;

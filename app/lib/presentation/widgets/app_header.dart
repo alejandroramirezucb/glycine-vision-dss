@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
+import 'header/nav_button.dart';
 
 class AppHeader extends StatelessWidget {
   final bool canGoBack;
@@ -36,7 +37,7 @@ class AppHeader extends StatelessWidget {
               ),
               const Spacer(),
               if (canGoBack) ...[
-                _NavButton(
+                NavButton(
                   icon: Icons.arrow_back_ios_new_rounded,
                   label: 'Volver',
                   onTap: onBack,
@@ -44,7 +45,7 @@ class AppHeader extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
               ],
-              _NavButton(
+              NavButton(
                 icon: Icons.home_rounded,
                 label: 'Inicio',
                 onTap: onHome,
@@ -55,50 +56,6 @@ class AppHeader extends StatelessWidget {
         ),
         const Divider(height: 1, thickness: 1, color: AppTheme.border),
       ],
-    );
-  }
-}
-
-class _NavButton extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-  final Color color;
-
-  const _NavButton({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    required this.color,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: color,
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, color: Colors.white, size: 14),
-              const SizedBox(width: 5),
-              Text(
-                label,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
