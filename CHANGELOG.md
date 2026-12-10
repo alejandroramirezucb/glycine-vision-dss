@@ -47,13 +47,16 @@ Respecto de la versión preliminar etiquetada como `v1.0-paper` el 2026-08-09:
 - La aplicación muestra "Clasificando afección foliar..." y "No se detectaron afecciones foliares", en lugar de hablar de enfermedades, porque una de las cinco categorías corresponde a daño por plagas o insectos.
 - El código de la aplicación se reorganiza en archivos de una sola responsabilidad: la normalización Shades-of-Gray, el filtrado de componentes conexas, la conversión a CIELab y las reglas climáticas quedan en funciones puras con pruebas en `app/test/`. El nivel de severidad y la ventana de aparición leen ahora las mismas reglas climáticas.
 - La justificación de una prioridad indica "urgencia elevada por el clima" solo cuando el clima sube el nivel de severidad; antes también lo indicaba cuando lo bajaba.
+- El backend se actualiza a FastAPI 0.167.0 y python-multipart 0.0.34, que corrigen vulnerabilidades conocidas de Starlette y python-multipart. Lee las cargas solo hasta el límite, rechaza imágenes de más de 50 megapíxeles, valida el rango de las coordenadas y añade cabeceras de seguridad. La creación de la API pasa a `backend/api.py`, con pruebas en `backend/tests/test_api.py`, y la integración continua audita las dependencias con `pip-audit`.
+- La aplicación redondea las coordenadas a dos decimales antes de enviarlas a Open-Meteo, igual que el backend.
 
 ### Eliminado
 
 - `DoseCalculator` y `TreatmentDose`, que calculaban cantidades de producto por hectárea.
 - Los widgets `SeverityPanel` y `DiseaseSummaryBanner`, que no se referenciaban desde ninguna pantalla.
 - `paper/articulo-cientifico.docx` y `paper/articulo-cientifico.pdf`: el artículo publicado se consulta en la revista.
-- El campo "Área" de la pantalla de inicio, que no intervenía en ningún cálculo desde que se retiró la dosificación, y los datos de zonas y parches del resultado que la interfaz no mostraba.
+- El campo "Área" de la pantalla de inicio, que no intervenía en ningún cálculo desde que se retiró la dosificación, y los datos de zonas y parches del resultado que la interfaz no mostraba. La API deja de devolver `zonas`, `total_patches`, `leaf_patches`, `patch_size`, `image_width`, `image_height`, `zone_count`, `max_severidad_pct` y `dewpoint_c`, que no estaban documentados ni se usaban.
+- `app/assets/logo.png` y `app/assets/models/hs/threshold.json`, que se empaquetaban en la aplicación sin que el código los leyera. El umbral de M1 sigue en 0.5 en `LocalDiagnoser`.
 
 [No publicado]: https://github.com/alejandroramirezucb/glycine-vision-dss/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/alejandroramirezucb/glycine-vision-dss/releases/tag/v1.0.0
