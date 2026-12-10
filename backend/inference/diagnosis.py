@@ -63,10 +63,8 @@ class DiagnosisService:
                         "clase": label,
                         "coverage_pct": severity,
                         "avg_severidad_pct": severity,
-                        "max_severidad_pct": severity,
                         "nivel": self._severity.level(severity),
                         "avg_probability": round(confidence, 3),
-                        "zone_count": 1,
                         **components,
                     }
                 ]
@@ -76,13 +74,7 @@ class DiagnosisService:
         climate = self._climate(lat, lon) if lat is not None and lon is not None else None
 
         return {
-            "zonas": [],
             "enfermedades_detectadas": findings,
-            "total_patches": 1,
-            "leaf_patches": 1,
-            "patch_size": self._max_side,
-            "image_width": width,
-            "image_height": height,
             "seg_mask": self._encode(mask3) if mask3 is not None else None,
             "global_severity_pct": severity,
             "climate": climate,

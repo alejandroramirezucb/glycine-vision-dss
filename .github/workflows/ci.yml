@@ -34,11 +34,16 @@ jobs:
         run: ruff format --check backend scripts
 
       - name: Instalar dependencias del backend
-        run: pip install -r backend/requirements.txt pytest
+        run: pip install -r backend/requirements.txt pytest httpx2
 
       - name: Pruebas
         working-directory: backend
         run: python -m pytest -q -p no:anyio tests
+
+      - name: Auditoría de dependencias
+        run: |
+          pip install pip-audit
+          pip-audit -r backend/requirements.txt
 
   notebooks:
     name: Notebooks

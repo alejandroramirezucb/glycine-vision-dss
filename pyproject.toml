@@ -37,7 +37,7 @@ select = [
 "backend/server.py" = ["B008"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["config", "inference", "services"]
+known-first-party = ["api", "config", "inference", "services"]
 
 [tool.ruff.format]
 quote-style = "double"

@@ -11,7 +11,7 @@ def fetch_climate(lat: float, lon: float) -> dict | None:
             params={
                 "latitude": lat,
                 "longitude": lon,
-                "current": "temperature_2m,relative_humidity_2m,precipitation,dew_point_2m",
+                "current": "temperature_2m,relative_humidity_2m,precipitation",
                 "timezone": "auto",
             },
             timeout=_TIMEOUT_S,
@@ -22,7 +22,6 @@ def fetch_climate(lat: float, lon: float) -> dict | None:
             "temp_c": float(cur.get("temperature_2m", 0)),
             "humidity": float(cur.get("relative_humidity_2m", 0)),
             "precip_mm": float(cur.get("precipitation", 0)),
-            "dewpoint_c": float(cur.get("dew_point_2m", 0)),
         }
     except Exception:
         return None

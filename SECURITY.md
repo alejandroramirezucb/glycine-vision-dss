@@ -32,7 +32,7 @@ La inferencia ocurre íntegramente en el dispositivo: las imágenes **no se tran
 
 ### Servicio climático
 
-A Open-Meteo se envían únicamente coordenadas geográficas. No se transmite ninguna imagen ni dato personal. La petición no lleva credenciales, por lo que no hay secretos que filtrar por esta vía.
+A Open-Meteo se envían únicamente coordenadas geográficas, redondeadas a dos decimales (alrededor de 1 km) tanto en la aplicación como en el backend. No se transmite ninguna imagen ni dato personal. La petición no lleva credenciales, por lo que no hay secretos que filtrar por esta vía.
 
 ### Modelos
 
@@ -44,7 +44,10 @@ Estas son las condiciones bajo las que se distribuye, y son deliberadas:
 
 - Escucha en `0.0.0.0:8001` y **no implementa autenticación**. Está pensado para uso local o tras un proxy inverso con TLS y control de acceso. **No lo expongas directamente a internet.**
 - CORS se restringe a `localhost` salvo que se defina `CORS_ORIGINS`.
-- Las cargas se limitan a 10 MB por defecto (`MAX_UPLOAD_BYTES`) y las imágenes se reescalan a 400 px de lado máximo antes de procesarse.
+- Las cargas se limitan a 10 MB por defecto (`MAX_UPLOAD_BYTES`) y se leen solo hasta ese límite. Las imágenes de más de 50 megapíxeles se rechazan antes de reservar memoria para decodificarlas, y las aceptadas se reescalan a 400 px de lado máximo.
+- La latitud y la longitud se validan dentro de [−90, 90] y [−180, 180].
+- Las respuestas llevan `X-Content-Type-Options: nosniff`, `Cache-Control: no-store`, `X-Frame-Options: DENY` y `Referrer-Policy: no-referrer`, y solo incluyen los campos documentados en el `README`.
+- La integración continua audita las dependencias del backend con `pip-audit`.
 
 ## Fuera de alcance
 
