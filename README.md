@@ -104,8 +104,8 @@ python server.py
 
 Los modelos del backend no se versionan, así que **tras clonar hay que generarlos** desde `training/outputs/`; si faltan, el servidor aborta al arrancar:
 
-```powershell
-pwsh scripts/desplegar_modelos.ps1
+```bash
+python scripts/desplegar_modelos.py
 ```
 
 El detalle de qué variante va a cada destino y por qué está en [`docs/reproducibilidad.md`](docs/reproducibilidad.md).

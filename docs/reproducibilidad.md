@@ -9,7 +9,9 @@ Procedimiento completo para reconstruir el sistema desde cero: datos, entrenamie
 | Google Colab o Kaggle | Entrenamiento y evaluación | GPU (T4 o superior), unos 4 días de cómputo acumulado para el ciclo completo con ablación |
 | Local | App, backend y despliegue | Python 3.12, Flutter 3.x, Git LFS |
 
-Las dependencias de los notebooks están en `training/requirements.txt`; las del backend, en `backend/requirements.txt`.
+Las dependencias de los notebooks están en `training/requirements.txt` y las del backend en `backend/requirements.txt`. Ambos archivos fijan todas las versiones, incluidas las transitivas: son el lock que genera uv a partir de las dependencias directas declaradas en el `requirements.in` de la misma carpeta. El de entrenamiento se resuelve para Linux x86_64 con Python 3.12 y el del backend para cualquier sistema con Python 3.12. Tras cambiar un `requirements.in`, el lock se regenera con el comando que figura en su cabecera.
+
+Los modelos publicados se entrenaron con Keras 3.13.2 y se convirtieron con TensorFlow 2.20.0, que es lo que fija el lock de entrenamiento. Keras registra su versión en el `metadata.json` de cada `.keras` y el conversor de TensorFlow Lite la suya en los metadatos `CONVERSION_METADATA` de cada `.tflite`.
 
 ## Datos
 
@@ -83,8 +85,8 @@ La celda de descarga del notebook `01` reproduce esa estructura.
 
 Tras ejecutar el notebook `06`, los artefactos quedan en `training/outputs/`. Este script los coloca donde los esperan la aplicación y el backend, creando los directorios que falten:
 
-```powershell
-pwsh scripts/desplegar_modelos.ps1
+```bash
+python scripts/desplegar_modelos.py
 ```
 
 Falla de entrada, sin copiar nada a medias, si algún artefacto no está en el origen. Acepta `-Origen` para leer desde otra carpeta.
