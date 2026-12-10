@@ -108,7 +108,7 @@ Los modelos derivan de un conjunto de datos con licencias mixtas, que incluye un
 
 ## Cita
 
-> Ramírez Vallejos, A., & Jaldin Torrico, E. (2026). Visión computacional móvil para triaje y cuantificación del daño foliar en soya. *Revista 3i Ingeniería, Innovación, Investigación*, *5*(2), 225–246. https://doi.org/10.70448/revista3i.v5i2.231
+> Jaldin Torrico, E., & Ramírez Vallejos, A. (2026). Visión computacional móvil para triaje y cuantificación del daño foliar en soya. *Revista 3i Ingeniería, Innovación, Investigación*, *5*(2), 225–246. https://doi.org/10.70448/revista3i.v5i2.231
 
 Modelos:
 

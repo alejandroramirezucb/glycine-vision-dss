@@ -196,11 +196,11 @@ El conjunto de datos hereda **CC BY-NC-SA 4.0** de PlantVillage e incluye dos fu
 
 Si usa este trabajo, cite el artículo:
 
-> Ramírez Vallejos, A., & Jaldin Torrico, E. (2026). Visión computacional móvil para triaje y cuantificación del daño foliar en soya. *Revista 3i Ingeniería, Innovación, Investigación*, *5*(2), 225–246. https://doi.org/10.70448/revista3i.v5i2.231
+> Jaldin Torrico, E., & Ramírez Vallejos, A. (2026). Visión computacional móvil para triaje y cuantificación del daño foliar en soya. *Revista 3i Ingeniería, Innovación, Investigación*, *5*(2), 225–246. https://doi.org/10.70448/revista3i.v5i2.231
 
 ```bibtex
-@article{ramirez_jaldin_2026_glycine_vision,
-  author  = {Ramírez Vallejos, Alejandro and Jaldin Torrico, Edgar},
+@article{jaldin_ramirez_2026_glycine_vision,
+  author  = {Jaldin Torrico, Edgar and Ramírez Vallejos, Alejandro},
   title   = {Visión computacional móvil para triaje y cuantificación del daño foliar en soya},
   journal = {Revista 3i Ingeniería, Innovación, Investigación},
   volume  = {5},

@@ -36,7 +36,7 @@ Las métricas del segmentador provienen de `evaluacion_variantes_mseg.csv`, que 
 | Afirmación | Implementación |
 |---|---|
 | U-Net con codificador ResNet50, entrada 256 × 256, dos clases | `02_entrenamiento_segmentacion` |
-| Posprocesamiento por mayor componente conexo | `backend/inference/segmenter.py` → `_largest_component` (8-conectividad), `app/lib/infrastructure/tflite_segmenter.dart` (4-conectividad) y `07`; prueba en `backend/tests/test_articulo.py`. Además de la mayor, conserva las componentes con al menos el 15 % de su área. Los notebooks `03`–`05`, `12` y `13` usan la máscara de `argmax` sin este filtro |
+| Posprocesamiento por componentes conexas: se conserva la mayor y, además, las que tengan al menos el 15 % de su área | `backend/inference/segmenter.py` → `_largest_component`; `app/lib/infrastructure/tflite_segmenter.dart` → `_largestComponent`; replicado en `07`; prueba en `backend/tests/test_articulo.py` |
 | M1: EfficientNetB1, 240 × 240, salida sigmoide | `03_entrenamiento_m1_estado_sanitario` |
 | M2: EfficientNetB0, 224 × 224, softmax de cinco clases | `04_entrenamiento_m2_patogeno` |
 | Doble entrada con codificador compartido | `build_dual()` en `03` y `04`; `backend/inference/classifier.py` |

@@ -128,13 +128,15 @@ def test_descuantizacion_usa_scale_y_zero_point_del_tensor():
     np.testing.assert_allclose(dequantize(np.array([-128, 0], dtype=np.int8), detalle_con_cero), [0.0, 64.0])
 
 
-def test_segmentador_conserva_la_mayor_componente_conexa():
-    mascara = np.zeros((64, 64), dtype=np.uint8)
-    mascara[5:45, 5:45] = 1
-    mascara[55:58, 55:58] = 1
+def test_segmentador_conserva_la_mayor_componente_y_las_de_al_menos_15_por_ciento():
+    mascara = np.zeros((100, 100), dtype=np.uint8)
+    mascara[0:40, 0:40] = 1
+    mascara[60:80, 60:80] = 1
+    mascara[90:95, 0:5] = 1
     resultado = LeafSegmenter._largest_component(mascara)
     assert resultado[20, 20] == 1
-    assert resultado[56, 56] == 0
+    assert resultado[70, 70] == 1
+    assert resultado[92, 2] == 0
 
 
 def test_hoja_sana_termina_sin_ejecutar_m2_ni_severidad():

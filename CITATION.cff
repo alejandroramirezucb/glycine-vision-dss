@@ -25,12 +25,12 @@ preferred-citation:
   type: article
   title: "Visión computacional móvil para triaje y cuantificación del daño foliar en soya"
   authors:
-    - given-names: "Alejandro"
-      family-names: "Ramirez Vallejos"
-      orcid: "https://orcid.org/0009-0009-1517-6838"
     - given-names: "Edgar"
       family-names: "Jaldin Torrico"
       orcid: "https://orcid.org/0009-0005-5329-4908"
+    - given-names: "Alejandro"
+      family-names: "Ramirez Vallejos"
+      orcid: "https://orcid.org/0009-0009-1517-6838"
   journal: "Revista 3i Ingeniería, Innovación, Investigación"
   volume: 5
   issue: "2"

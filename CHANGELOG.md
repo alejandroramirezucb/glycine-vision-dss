@@ -7,7 +7,7 @@ El proyecto sigue [versionado semántico](https://semver.org/lang/es/).
 
 ## [1.0.0] — 2026-12-10
 
-Versión citada en el artículo *Visión computacional móvil para triaje y cuantificación del daño foliar en soya* (Ramírez Vallejos y Jaldin Torrico, 2026), Revista 3i, 5(2), 225–246, [doi:10.70448/revista3i.v5i2.231](https://doi.org/10.70448/revista3i.v5i2.231). Los resultados numéricos que respaldan el artículo se publican en el release `v1.0-paper`.
+Versión citada en el artículo *Visión computacional móvil para triaje y cuantificación del daño foliar en soya* (Jaldin Torrico y Ramírez Vallejos, 2026), Revista 3i, 5(2), 225–246, [doi:10.70448/revista3i.v5i2.231](https://doi.org/10.70448/revista3i.v5i2.231). Los resultados numéricos que respaldan el artículo se publican en el release `v1.0-paper`.
 
 ### Añadido
 
@@ -43,6 +43,7 @@ Respecto de la versión preliminar etiquetada como `v1.0-paper` el 2026-08-09:
 - La documentación, el `README` y `CITATION.cff` se alinean con el artículo publicado: título, numeración de tablas (la ablación es la Tabla 6 y el segmentador por variante, la Tabla 5), errores de severidad en puntos porcentuales y tamaños de modelo en megabytes decimales.
 - Las latencias de `benchmark_model` se informan por modelo y no se suman como tiempo extremo a extremo, porque corresponden a las variantes int8 medidas por separado y no a la configuración mixta de la aplicación.
 - El `README` enlaza el artículo por su DOI en lugar del manuscrito.
+- La integración continua fija Flutter 3.44.6 para que el análisis de la app no dependa de la última versión estable publicada.
 - La aplicación muestra "Clasificando afección foliar..." y "No se detectaron afecciones foliares", en lugar de hablar de enfermedades, porque una de las cinco categorías corresponde a daño por plagas o insectos.
 
 ### Eliminado
