@@ -21,3 +21,22 @@ keywords:
   - edge AI
   - TensorFlow Lite
 repository-code: "https://github.com/alejandroramirezucb/glycine-vision-dss"
+preferred-citation:
+  type: article
+  title: "Visión computacional móvil para triaje y cuantificación del daño foliar en soya"
+  authors:
+    - given-names: "Alejandro"
+      family-names: "Ramirez Vallejos"
+      orcid: "https://orcid.org/0009-0009-1517-6838"
+    - given-names: "Edgar"
+      family-names: "Jaldin Torrico"
+      orcid: "https://orcid.org/0009-0005-5329-4908"
+  journal: "Revista 3i"
+  volume: 5
+  issue: "2"
+  start: 225
+  end: 246
+  year: 2026
+  month: 12
+  doi: "10.70448/revista3i.v5i2.231"
+  url: "https://revista3i.com/index.php/home/article/view/231"
