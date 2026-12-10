@@ -64,10 +64,4 @@ foreach ($d in $destinos) {
     "{0,-44} {1,8} MB" -f $d.Hasta, $mb
 }
 
-$umbral = Join-Path $raiz "app/assets/models/hs/threshold.json"
-if (-not (Test-Path $umbral)) {
-    '{"diseased_gate": 0.5}' | Set-Content -Path $umbral -Encoding utf8 -NoNewline
-    "{0,-44} {1,>8}" -f "app/assets/models/hs/threshold.json", "creado"
-}
-
 Write-Host "`nDespliegue completo." -ForegroundColor Green

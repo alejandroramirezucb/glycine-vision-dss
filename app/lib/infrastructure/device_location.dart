@@ -15,9 +15,11 @@ class DeviceLocation {
       final position = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(timeLimit: _timeout),
       );
-      return (position.latitude, position.longitude);
+      return (_coarse(position.latitude), _coarse(position.longitude));
     } catch (_) {
       return null;
     }
   }
+
+  double _coarse(double degrees) => double.parse(degrees.toStringAsFixed(2));
 }
