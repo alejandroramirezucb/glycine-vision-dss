@@ -40,7 +40,7 @@ El backend carga los modelos desde `MODELS_DIR` (por defecto `../models`), una c
 
 ### Notebooks
 
-Se ejecutan en Google Colab o Kaggle con GPU. Requieren el conjunto de datos publicado en Hugging Face; el notebook `01` lo descarga. El orden importa: el segmentador debe entrenarse antes que los clasificadores.
+Se ejecutan en Google Colab con GPU T4 y la versión de entorno de ejecución 2026.07. Requieren el conjunto de datos publicado en Hugging Face; el notebook `01` lo descarga. El orden importa: el segmentador debe entrenarse antes que los clasificadores.
 
 ## Convenciones de código
 

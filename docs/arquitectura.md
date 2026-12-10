@@ -14,7 +14,7 @@ Tres componentes ejecutables comparten una misma definición de la inferencia:
 |---|---|---|
 | `app/` | Flutter, TensorFlow Lite | Producto final. Inferencia local, sin conexión |
 | `backend/` | FastAPI, TensorFlow Lite | Implementación de referencia y API opcional |
-| `training/` | Keras, Colab o Kaggle | Entrenamiento, evaluación y exportación |
+| `training/` | Keras, Google Colab | Entrenamiento, evaluación y exportación |
 
 `backend/inference/` es la **fuente de verdad** del preprocesamiento, los umbrales y el encadenamiento. La aplicación replica ese comportamiento en Dart y los notebooks lo replican en las celdas de evaluación. Cuando algo cambia ahí, debe cambiar en los tres.
 

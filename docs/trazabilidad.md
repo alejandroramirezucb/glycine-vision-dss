@@ -70,7 +70,7 @@ Las métricas del segmentador provienen de `evaluacion_variantes_mseg.csv`, que 
 
 ## 3. Reproducción
 
-Orden de ejecución en Google Colab o Kaggle con GPU:
+Orden de ejecución en Google Colab con GPU T4 y la versión de entorno de ejecución 2026.07:
 
 1. `01_preparacion_datos` genera `splits/`.
 2. `02_entrenamiento_segmentacion` produce `model_seg.keras`. **Debe ejecutarse antes que `03` y `04`**, porque genera la hoja aislada que constituye su segunda entrada.

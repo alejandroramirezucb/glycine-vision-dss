@@ -127,7 +127,7 @@ Devuelve `enfermedades_detectadas`, `global_severity_pct`, `seg_mask` (máscara 
 
 ## Reproducir el entrenamiento
 
-Los notebooks se ejecutan en orden en Google Colab o Kaggle con GPU. El segmentador debe entrenarse **antes** que los clasificadores, porque produce la hoja aislada que constituye su segunda entrada.
+Los notebooks se ejecutan en orden en Google Colab con GPU T4 y la versión de entorno de ejecución 2026.07. El segmentador debe entrenarse **antes** que los clasificadores, porque produce la hoja aislada que constituye su segunda entrada.
 
 | Notebook | Propósito | Salidas |
 |---|---|---|
