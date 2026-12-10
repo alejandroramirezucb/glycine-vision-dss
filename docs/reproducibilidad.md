@@ -61,6 +61,7 @@ Los notebooks `08` a `11` son costosos: una corrida completa de ablación ocupa 
 | `11_ablacion_presupuesto_completo` | `ablation_full_m2.csv` |
 | `12_calibracion_probabilidades` | `calibracion.json`, `calibracion.csv`, diagramas de confiabilidad |
 | `13_evaluacion_variantes_exportadas` | `evaluacion_variantes.csv`, `.json`, `evaluacion_variantes_mseg.csv`, `.json` |
+| `scripts/costo_computacional.py` (local) | `costo_computacional.csv`: parámetros, MACs y tamaño de la Tabla 3 |
 
 El notebook `13` necesita los nueve artefactos de modelo (tres `.keras` y seis `.tflite`) y, para la sección del
 segmentador, `splits/masks/` y `splits/masks_soycotton/`. Su celda de descubrimiento los localiza en Drive,

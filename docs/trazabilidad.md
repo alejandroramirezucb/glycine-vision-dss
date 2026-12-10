@@ -23,7 +23,7 @@ Las métricas del segmentador provienen de `evaluacion_variantes_mseg.csv`, que 
 | Bland–Altman: sesgo y límites de acuerdo (Tabla 2, Figura 4) | −5.4 p.p., [−18.3, 7.5] p.p. | `07_validacion_frente_a_experto` | `comparacion_app_vs_experto.json` → `severidad.bias`, `loa_low`, `loa_high` |
 | Categoría de afección, app frente a experto, y McNemar | 0.917 frente a 0.883; p = 0.754 | `07_validacion_frente_a_experto` | `comparacion_app_vs_experto.json` → `patogeno` |
 | Predicción por hoja de la validación experta | 60 hojas, 10 por clase | `07_validacion_frente_a_experto` | `validacion_experto_predicciones.csv` |
-| Costo computacional: parámetros, MACs, tamaño | Tabla 3 | `06_exportacion_tflite` | `model_metadata.json` y tamaño de los `.tflite` |
+| Costo computacional: parámetros, MACs y tamaño float32 e int8 | Tabla 3: 43.95 M, 17.76 G, 175.38 y 44.66 MB (M_seg); 7.24 M, 1.42 G, 28.77 y 9.35 MB (M1); 4.72 M, 0.80 G, 18.73 y 6.15 MB (M2) | `scripts/costo_computacional.py` sobre los `.keras` de `02`–`04` y los `.tflite` de `06` | `costo_computacional.csv` |
 | Variantes exportadas de M1 y M2: Keras, float32, int8 | Tabla 4 | `13_evaluacion_variantes_exportadas` | `evaluacion_variantes.csv`, `.json` |
 | Variantes exportadas del segmentador: recall de hoja, Dice, IoU | Tabla 5 | `13_evaluacion_variantes_exportadas` | `evaluacion_variantes_mseg.csv`, `.json` |
 | Ablación por componente, media ± DE, 3 semillas | Tabla 6 | `11_ablacion_presupuesto_completo` | `ablation_full_m2.csv` |
@@ -36,12 +36,12 @@ Las métricas del segmentador provienen de `evaluacion_variantes_mseg.csv`, que 
 | Afirmación | Implementación |
 |---|---|
 | U-Net con codificador ResNet50, entrada 256 × 256, dos clases | `02_entrenamiento_segmentacion` |
-| Posprocesamiento por mayor componente conexo | `backend/inference/segmenter.py` → `_largest_component` |
+| Posprocesamiento por mayor componente conexo | `backend/inference/segmenter.py` → `_largest_component` (8-conectividad), `app/lib/infrastructure/tflite_segmenter.dart` (4-conectividad) y `07`; prueba en `backend/tests/test_articulo.py`. Además de la mayor, conserva las componentes con al menos el 15 % de su área. Los notebooks `03`–`05`, `12` y `13` usan la máscara de `argmax` sin este filtro |
 | M1: EfficientNetB1, 240 × 240, salida sigmoide | `03_entrenamiento_m1_estado_sanitario` |
 | M2: EfficientNetB0, 224 × 224, softmax de cinco clases | `04_entrenamiento_m2_patogeno` |
 | Doble entrada con codificador compartido | `build_dual()` en `03` y `04`; `backend/inference/classifier.py` |
 | La hoja aislada proviene del segmentador, no de umbrales HSV | `mseg_mask()` en `03` y `04`; `backend/inference/diagnosis.py` |
-| Shades-of-Gray, Minkowski p = 6, ganancia en [0.6, 1.6] | `chromatic_normalize()` en `02`–`05` y `07`; `backend/inference/preprocessor.py` |
+| Shades-of-Gray, Minkowski p = 6, ganancia en [0.6, 1.6] | `chromatic_normalize()` en `02`–`05` y `07`; `backend/inference/preprocessor.py`; prueba en `backend/tests/test_articulo.py` |
 | Misma normalización en entrenamiento e inferencia | `training/notebooks/*` y `backend/inference/preprocessor.py` |
 | Pérdida focal binaria con balanceo en M1 | `03_entrenamiento_m1_estado_sanitario` |
 | Entropía cruzada con suavizado de etiquetas en M2 | `04_entrenamiento_m2_patogeno` (`LABEL_SMOOTH = 0.05`) |
@@ -51,10 +51,10 @@ Las métricas del segmentador provienen de `evaluacion_variantes_mseg.csv`, que 
 | Semilla fija 42 y partición 80/20 | `01_preparacion_datos` (`train_test_split(..., random_state=42)`) |
 | Segmentación: partición 75/25 con 15 % de validación | `02_entrenamiento_segmentacion` (`TEST_FRACTION`, `VAL_FRACTION`) |
 | Intervalos de confianza al 95 % por bootstrap | `05_evaluacion_modelos` |
-| Severidad como porcentaje de área foliar afectada en CIELab | `backend/inference/leaf_analyzer.py` → `SeverityAnalyzer.analyze`; replicado en `07` |
+| Severidad como porcentaje de área foliar afectada en CIELab | `backend/inference/leaf_analyzer.py` → `SeverityAnalyzer.analyze`; replicado en `07`; prueba en `backend/tests/test_articulo.py` |
 | Clasificación por píxel: sano, clorótico, necrótico, con pérdida de tejido | `leaf_analyzer.py`, umbrales sobre L\*, a\* y b\* |
-| La severidad y M2 se activan solo si M1 clasifica la hoja como enferma | `backend/inference/diagnosis.py` (`p_diseased >= self._gate`); replicado en `07` |
-| Niveles de severidad: mínima, leve, moderada, severa, crítica | `SeverityAnalyzer.level` (5 / 15 / 35 / 60 %) |
+| La severidad y M2 se activan solo si M1 clasifica la hoja como enferma | `backend/inference/diagnosis.py` (`p_diseased >= self._gate`); replicado en `07`; prueba en `backend/tests/test_articulo.py` |
+| Niveles de severidad: mínima, leve, moderada, severa, crítica | `SeverityAnalyzer.level` (5 / 15 / 35 / 60 %); prueba en `backend/tests/test_articulo.py` |
 | Exportación a TensorFlow Lite en float32 e int8 | `06_exportacion_tflite` |
 | Dataset representativo balanceado por clase para la cuantización | `_cls_samples()` en `06_exportacion_tflite` |
 | Configuración desplegada: segmentador int8, M1 int8, M2 float32 | `app/assets/models/`; `backend/inference/model_registry.py` |
@@ -63,7 +63,7 @@ Las métricas del segmentador provienen de `evaluacion_variantes_mseg.csv`, que 
 | El clima desplaza el nivel de severidad un escalón | `app/lib/infrastructure/climate_severity_adjuster.dart` |
 | El clima adelanta o retrasa la ventana de aparición | `app/lib/infrastructure/onset_estimator_impl.dart` |
 | Verificación de incompatibilidades entre productos | `app/lib/infrastructure/incompatibility_checker.dart`; `app/assets/data/tratamientos.json` |
-| Des-cuantización con `scale` y `zero_point` reales del tensor | `backend/inference/quantization.py`; `app/lib/infrastructure/quantization.dart` |
+| Des-cuantización con `scale` y `zero_point` reales del tensor | `backend/inference/quantization.py`; `app/lib/infrastructure/quantization.dart`; prueba en `backend/tests/test_articulo.py` |
 | Paridad de des-cuantización entre backend y el intérprete de referencia | `scripts/verificar_paridad.py` (desvío 0.000e+00 en los tres modelos) |
 | Paridad de des-cuantización en la aplicación | `app/test/quantization_test.dart` (4 pruebas contra los valores del intérprete) |
 | El sistema no calcula dosis, intervalos ni mezclas | `app/assets/data/tratamientos.json` (`schema_version` 3.0); `app/lib/infrastructure/treatment_repo.dart` |
@@ -76,7 +76,7 @@ Orden de ejecución en Google Colab o Kaggle con GPU:
 2. `02_entrenamiento_segmentacion` produce `model_seg.keras`. **Debe ejecutarse antes que `03` y `04`**, porque genera la hoja aislada que constituye su segunda entrada.
 3. `03_entrenamiento_m1_estado_sanitario` y `04_entrenamiento_m2_patogeno`.
 4. `05_evaluacion_modelos` produce las métricas de M1 y M2 de la Tabla 1 y la matriz de confusión de la Figura 2.
-5. `06_exportacion_tflite` produce los modelos desplegables y la tabla 3.
+5. `06_exportacion_tflite` produce los modelos desplegables; con ellos, `scripts/costo_computacional.py` produce la Tabla 3.
 6. `07_validacion_frente_a_experto` ejecuta la cascada completa sobre las hojas evaluadas por el experto y produce la Tabla 2 y la Figura 4.
 7. `08`–`11` producen baselines, ablación y verificación al presupuesto completo (Tabla 6).
 8. `12_calibracion_probabilidades` produce ECE, MCE y Brier.

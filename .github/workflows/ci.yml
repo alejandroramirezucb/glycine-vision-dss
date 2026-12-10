@@ -33,6 +33,13 @@ jobs:
       - name: Formato
         run: ruff format --check backend scripts
 
+      - name: Instalar dependencias del backend
+        run: pip install -r backend/requirements.txt pytest
+
+      - name: Pruebas
+        working-directory: backend
+        run: python -m pytest -q -p no:anyio tests
+
   notebooks:
     name: Notebooks
     runs-on: ubuntu-latest

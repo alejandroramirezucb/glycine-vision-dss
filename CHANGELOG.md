@@ -22,6 +22,8 @@ Versión citada en el artículo *Visión computacional móvil para triaje y cuan
 - Plantillas de incidencia y de pull request, `.editorconfig` y configuración de Ruff en `pyproject.toml`.
 - El notebook 07 exporta `validacion_experto_predicciones.csv`, un manifiesto por hoja con la procedencia de cada imagen y la predicción de cada etapa de la cascada.
 - El notebook 13 evalúa también el segmentador en sus tres variantes (Keras, TFLite float32 e int8) sobre el 25 % reservado de las máscaras COCO, porque int8 es la variante desplegada. Produce `evaluacion_variantes_mseg.csv` y `.json`.
+- `backend/tests/test_articulo.py`: pruebas de lo que el artículo afirma sobre la inferencia (intervalos de severidad, severidad como porcentaje del área foliar, Shades-of-Gray con p = 6 y ganancias en [0.6, 1.6], hoja aislada, des-cuantización, mayor componente conexa y cascada que solo ejecuta M2 y la severidad cuando M1 clasifica la hoja como enferma). La integración continua las ejecuta.
+- `scripts/costo_computacional.py`: cuenta los parámetros, mide los MACs con el perfilador de TensorFlow y toma el tamaño de los `.tflite`, y escribe `costo_computacional.csv`, que respalda la Tabla 3 del artículo.
 - `scripts/verificar_paridad.py`: comprueba que la des-cuantización del backend reproduce exactamente la del intérprete de TensorFlow Lite.
 - `scripts/desplegar_modelos.ps1`: coloca los artefactos del notebook 06 donde los esperan la app y el backend, creando los directorios que falten.
 
