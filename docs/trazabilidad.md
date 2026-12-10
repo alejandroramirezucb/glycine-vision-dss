@@ -2,7 +2,7 @@
 
 Este documento enlaza cada afirmación cuantitativa y metodológica del [artículo publicado](https://doi.org/10.70448/revista3i.v5i2.231) (Revista 3i, 5(2), 225–246) con el código que la produce y con el archivo de resultados que la respalda. Su propósito es que cualquier revisor pueda verificar el origen de cada número **sin ejecutar el proyecto completo**.
 
-Los notebooks están en `training/notebooks/`, sus salidas en `training/outputs/` y el código de inferencia en `backend/inference/`. Los archivos de resultados se publican en el [release `v1.0-paper`](https://github.com/alejandroramirezucb/glycine-vision-dss/releases/tag/v1.0-paper); el conjunto de datos y los modelos, en Hugging Face ([datos](https://huggingface.co/datasets/alejandroramirezucb/soybean_image_dataset), [modelos](https://huggingface.co/alejandroramirezucb/glycine-vision-models)).
+Los notebooks están en `training/notebooks/`, sus salidas en `training/outputs/` y el código de inferencia en `backend/inference/`. Los archivos de resultados se publican en el [release `v1.0.0`](https://github.com/alejandroramirezucb/glycine-vision-dss/releases/tag/v1.0.0); el conjunto de datos y los modelos, en Hugging Face ([datos](https://huggingface.co/datasets/alejandroramirezucb/soybean_image_dataset), [modelos](https://huggingface.co/alejandroramirezucb/glycine-vision-models)).
 
 ## 1. Resultados cuantitativos
 

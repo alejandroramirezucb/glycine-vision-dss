@@ -7,7 +7,7 @@ El proyecto sigue [versionado semántico](https://semver.org/lang/es/).
 
 ## [1.0.0] — 2026-12-10
 
-Versión citada en el artículo *Visión computacional móvil para triaje y cuantificación del daño foliar en soya* (Jaldin Torrico y Ramírez Vallejos, 2026), Revista 3i, 5(2), 225–246, [doi:10.70448/revista3i.v5i2.231](https://doi.org/10.70448/revista3i.v5i2.231). Los resultados numéricos que respaldan el artículo se publican en el release `v1.0-paper`.
+Versión citada en el artículo *Visión computacional móvil para triaje y cuantificación del daño foliar en soya* (Jaldin Torrico y Ramírez Vallejos, 2026), Revista 3i, 5(2), 225–246, [doi:10.70448/revista3i.v5i2.231](https://doi.org/10.70448/revista3i.v5i2.231). Los resultados numéricos que respaldan el artículo se adjuntan a este release.
 
 ### Añadido
 
@@ -18,7 +18,7 @@ Versión citada en el artículo *Visión computacional móvil para triaje y cuan
 - Aplicación Flutter con inferencia local y orientaciones fitosanitarias complementarias que incorporan información meteorológica de Open-Meteo.
 - Backend FastAPI opcional con los mismos modelos, distribuido en Docker.
 - Trece notebooks de reproducción, de la preparación de datos a la evaluación de las variantes exportadas.
-- Conjunto de datos curado y modelos entrenados publicados en Hugging Face; resultados numéricos en el release `v1.0-paper`.
+- Conjunto de datos curado y modelos entrenados publicados en Hugging Face; resultados numéricos adjuntos a este release.
 - Integración continua en GitHub Actions: análisis de la app Flutter, lint y formato del backend con Ruff, y validación de los notebooks.
 - `scripts/validar_notebooks.py`: comprueba que los notebooks sean JSON válido, que sus celdas de código tengan sintaxis correcta y que no contengan comentarios.
 - Plantillas de incidencia y de pull request, `.editorconfig` y configuración de Ruff en `pyproject.toml`.

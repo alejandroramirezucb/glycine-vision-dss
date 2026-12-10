@@ -166,7 +166,7 @@ La implementación de referencia de la inferencia vive en `backend/inference/`: 
 |---|---|
 | Conjunto de datos curado | [`soybean_image_dataset`](https://huggingface.co/datasets/alejandroramirezucb/soybean_image_dataset) |
 | Modelos entrenados, float32 e int8 | [`glycine-vision-models`](https://huggingface.co/alejandroramirezucb/glycine-vision-models) |
-| Resultados numéricos del artículo | [Release `v1.0-paper`](https://github.com/alejandroramirezucb/glycine-vision-dss/releases/tag/v1.0-paper) |
+| Resultados numéricos del artículo | [Release `v1.0.0`](https://github.com/alejandroramirezucb/glycine-vision-dss/releases/tag/v1.0.0) |
 | Artículo publicado (Revista 3i, 2026) | [doi:10.70448/revista3i.v5i2.231](https://doi.org/10.70448/revista3i.v5i2.231) |
 
 ## Uso responsable
