@@ -31,7 +31,7 @@ Versión citada en el artículo *Visión computacional móvil para triaje y cuan
 
 ### Cambiado
 
-Respecto de la versión preliminar etiquetada como `v1.0-paper` el 2026-08-09:
+Respecto de la versión preliminar del repositorio, etiquetada como `v1.0-paper` el 2026-08-09, antes de la publicación del artículo:
 
 - El notebook 07 calcula `patogeno_app` ejecutando la cascada real `M_seg → M1 → M2` en lugar de leerlo de un registro previo, y verifica que las hojas evaluadas por el experto no provengan del conjunto de entrenamiento.
 - Las salidas cuantizadas se convierten con los parámetros reales del tensor, `(q − zero_point) × scale`, en el backend y en la aplicación. La fórmula anterior dividía entre 255 cuando la escala real es 1/256, un sesgo sistemático del 0.39 % en las confianzas mostradas.

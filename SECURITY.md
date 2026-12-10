@@ -56,3 +56,4 @@ Lo siguiente no se considera vulnerabilidad de seguridad, aunque sí puede ser u
 - Un diagnóstico incorrecto o una estimación de severidad imprecisa. Son limitaciones del modelo, documentadas en [`docs/model-card.md`](docs/model-card.md).
 - La ausencia de autenticación en el backend cuando se despliega tal cual, dado que está documentada arriba.
 - Que las recomendaciones fitosanitarias no se ajusten a una normativa local concreta. El sistema declara explícitamente que son orientativas.
+- Las vulnerabilidades conocidas en las versiones de `training/requirements.txt`. Ese lock reproduce a propósito el entorno de Google Colab 2026.07 en que se entrenaron los modelos publicados, solo sirve para reproducir el estudio en Colab y no lo usan la aplicación ni el backend.
