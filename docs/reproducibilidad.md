@@ -6,12 +6,14 @@ Procedimiento completo para reconstruir el sistema desde cero: datos, entrenamie
 
 | Entorno | Uso | Requisitos |
 |---|---|---|
-| Google Colab o Kaggle | Entrenamiento y evaluación | GPU (T4 o superior), unos 4 días de cómputo acumulado para el ciclo completo con ablación |
+| Google Colab | Entrenamiento y evaluación | GPU T4 y versión de entorno de ejecución 2026.07, unos 4 días de cómputo acumulado para el ciclo completo con ablación |
 | Local | App, backend y despliegue | Python 3.12, Flutter 3.x, Git LFS |
 
-Las dependencias de los notebooks están en `training/requirements.txt` y las del backend en `backend/requirements.txt`. Ambos archivos fijan todas las versiones, incluidas las transitivas: son el lock que genera uv a partir de las dependencias directas declaradas en el `requirements.in` de la misma carpeta. El de entrenamiento se resuelve para Linux x86_64 con Python 3.12 y el del backend para cualquier sistema con Python 3.12. Tras cambiar un `requirements.in`, el lock se regenera con el comando que figura en su cabecera.
+Las dependencias de los notebooks están en `training/requirements.txt` y las del backend en `backend/requirements.txt`. Ambos archivos fijan todas las versiones, incluidas las transitivas: son el lock que genera uv a partir de las dependencias directas declaradas en el `requirements.in` de la misma carpeta. El del backend se resuelve para cualquier sistema con Python 3.12. Tras cambiar un `requirements.in`, el lock se regenera con el comando que figura en su cabecera.
 
-Los modelos publicados se entrenaron con Keras 3.13.2 y se convirtieron con TensorFlow 2.20.0, que es lo que fija el lock de entrenamiento. Keras registra su versión en el `metadata.json` de cada `.keras` y el conversor de TensorFlow Lite la suya en los metadatos `CONVERSION_METADATA` de cada `.tflite`.
+Los modelos publicados se entrenaron en Google Colab con GPU T4 y la versión de entorno de ejecución 2026.07: Ubuntu 22.04.5, Python 3.12.13, CUDA 12.8 y cuDNN 9.8, según el [registro público de Colab](https://github.com/googlecolab/backend-info/tree/eca0ea72bf83aa72f5f9710a214cc6f9c544e675). Los notebooks instalan los paquetes sin forzar actualizaciones, así que se usaron las versiones que ese entorno trae preinstaladas, entre ellas TensorFlow 2.20.0 y Keras 3.13.2. Son las mismas que registran los artefactos: Keras en el `metadata.json` de cada `.keras` y el conversor de TensorFlow Lite en los metadatos `CONVERSION_METADATA` de cada `.tflite`.
+
+Por eso el lock de entrenamiento se genera tomando como restricción el `pip freeze` de ese entorno, y coincide con él en todos los paquetes salvo `imagehash`, que Colab no trae y se fija en 4.3.2. La primera celda de cada notebook instala este lock desde el tag `v1.0.0`. Colab mantiene disponible cada versión de entorno durante un año desde su publicación; pasado ese plazo, el lock sigue fijando los mismos paquetes sobre la versión más reciente.
 
 ## Datos
 

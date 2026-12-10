@@ -12,7 +12,7 @@ Versión citada en el artículo *Visión computacional móvil para triaje y cuan
 ### Añadido
 
 - `codemeta.json`, generado desde `CITATION.cff` con `cffconvert -f codemeta -o codemeta.json`.
-- Dependencias fijadas por completo, incluidas las transitivas: `backend/requirements.in` y `training/requirements.in` declaran las directas y `requirements.txt` es el lock que genera `uv pip compile`. El de entrenamiento fija TensorFlow 2.20.0 y Keras 3.13.2, las versiones que registran los propios modelos publicados.
+- Dependencias fijadas por completo, incluidas las transitivas: `backend/requirements.in` y `training/requirements.in` declaran las directas y `requirements.txt` es el lock que genera `uv pip compile`. El de entrenamiento reproduce el entorno de Colab 2026.07 en que se entrenaron los modelos publicados (TensorFlow 2.20.0, Keras 3.13.2), y los notebooks lo instalan en su primera celda.
 - Cascada de tres modelos: segmentación hoja–fondo (U-Net ResNet50) y dos clasificadores de doble entrada, estado sanitario (EfficientNetB1) y categoría de afección foliar en cinco clases (EfficientNetB0).
 - Estimación de severidad foliar por reglas de color en CIELab, con desagregación en clorosis, necrosis y pérdida de tejido foliar.
 - Aplicación Flutter con inferencia local y orientaciones fitosanitarias complementarias que incorporan información meteorológica de Open-Meteo.
