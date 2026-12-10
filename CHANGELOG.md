@@ -3,8 +3,6 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 El proyecto sigue [versionado semántico](https://semver.org/lang/es/).
 
-## [No publicado]
-
 ## [1.0.0] — 2026-12-10
 
 Versión citada en el artículo *Visión computacional móvil para triaje y cuantificación del daño foliar en soya* (Jaldin Torrico y Ramírez Vallejos, 2026), Revista 3i, 5(2), 225–246, [doi:10.70448/revista3i.v5i2.231](https://doi.org/10.70448/revista3i.v5i2.231). Los resultados numéricos que respaldan el artículo se adjuntan a este release.
@@ -26,5 +24,4 @@ Versión citada en el artículo *Visión computacional móvil para triaje y cuan
 - Metadatos de citación en `CITATION.cff` y `codemeta.json`.
 - Conjunto de datos curado y modelos entrenados publicados en Hugging Face, y archivos de resultados adjuntos a este release.
 
-[No publicado]: https://github.com/alejandroramirezucb/glycine-vision-dss/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/alejandroramirezucb/glycine-vision-dss/releases/tag/v1.0.0

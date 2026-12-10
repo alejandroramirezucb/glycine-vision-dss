@@ -4,8 +4,7 @@
 
 | Versión | Soporte |
 |---|---|
-| `main` | Activo |
-| Etiquetas anteriores | Sin soporte |
+| 1.0.0 | Activo |
 
 ## Reportar una vulnerabilidad
 
