@@ -1,6 +1,6 @@
 # Trazabilidad
 
-Este documento enlaza cada afirmación cuantitativa y metodológica del manuscrito con el código que la produce y con el archivo de resultados que la respalda. Su propósito es que cualquier revisor pueda verificar el origen de cada número **sin ejecutar el proyecto completo**.
+Este documento enlaza cada afirmación cuantitativa y metodológica del [artículo publicado](https://doi.org/10.70448/revista3i.v5i2.231) (Revista 3i, 5(2), 225–246) con el código que la produce y con el archivo de resultados que la respalda. Su propósito es que cualquier revisor pueda verificar el origen de cada número **sin ejecutar el proyecto completo**.
 
 Los notebooks están en `training/notebooks/`, sus salidas en `training/outputs/` y el código de inferencia en `backend/inference/`. Los archivos de resultados se publican en el [release `v1.0-paper`](https://github.com/alejandroramirezucb/glycine-vision-dss/releases/tag/v1.0-paper); el conjunto de datos y los modelos, en Hugging Face ([datos](https://huggingface.co/datasets/alejandroramirezucb/soybean_image_dataset), [modelos](https://huggingface.co/alejandroramirezucb/glycine-vision-models)).
 
@@ -11,16 +11,16 @@ Las métricas del segmentador provienen de `evaluacion_variantes_mseg.csv`, que 
 
 | Afirmación | Valor | Notebook | Evidencia |
 |---|---|---|---|
-| Recall de hoja del segmentador | 0.974 | `13_evaluacion_variantes_exportadas` | `evaluacion_variantes_mseg.csv` → fila `Keras` |
+| Recall de hoja del segmentador (Tabla 1) | 0.974 | `13_evaluacion_variantes_exportadas` | `evaluacion_variantes_mseg.csv` → fila `Keras` |
 | Dice del segmentador | 0.885 | `13_evaluacion_variantes_exportadas` | `evaluacion_variantes_mseg.csv` → fila `Keras` |
 | IoU del segmentador | 0.808 | `13_evaluacion_variantes_exportadas` | `evaluacion_variantes_mseg.csv` → fila `Keras` |
-| Exactitud de M1 con IC 95 % | 0.980 (0.960–0.995) | `05_evaluacion_modelos` | `training_metrics.json` → `m1.accuracy`, `m1.ci95.accuracy` |
+| Exactitud de M1 con IC 95 % (Tabla 1) | 0.980 (0.960–0.995) | `05_evaluacion_modelos` | `training_metrics.json` → `m1.accuracy`, `m1.ci95.accuracy` |
 | Recall de M1 en la clase enferma | 1.000 | `05_evaluacion_modelos` | `training_metrics.json` → `m1.recall_enferma` |
-| Exactitud de M2 con IC 95 % | 0.969 (0.949–0.986) | `05_evaluacion_modelos` | `training_metrics.json` → `m2.accuracy`, `m2.ci95.accuracy` |
+| Exactitud de M2 con IC 95 % (Tabla 1) | 0.969 (0.949–0.986) | `05_evaluacion_modelos` | `training_metrics.json` → `m2.accuracy`, `m2.ci95.accuracy` |
 | F1 macro de M2 | 0.968 | `05_evaluacion_modelos` | `training_metrics.json` → `m2.f1_macro` |
-| F1 por clase de M2 | 0.950 / 0.920 / 0.986 / 0.986 / 1.000 | `05_evaluacion_modelos` | `training_metrics.json` → `m2.per_class_f1` |
-| Severidad frente al experto: r, CCC, MAE, RMSE | 0.953, 0.923, 6.5 %, 8.5 % | `07_validacion_frente_a_experto` | `comparacion_app_vs_experto.json` → `severidad` |
-| Bland-Altman: sesgo y límites de acuerdo | −5.4 %, [−18.3, 7.5] | `07_validacion_frente_a_experto` | `comparacion_app_vs_experto.json` → `severidad.bias`, `loa_low`, `loa_high` |
+| F1 por clase de M2: bacterianas, fúngicas, plagas o insectos, roya, virales | 0.950 / 0.920 / 0.986 / 0.986 / 1.000 | `05_evaluacion_modelos` | `training_metrics.json` → `m2.per_class_f1` |
+| Severidad frente al experto: r, CCC, MAE, RMSE (Tabla 2) | 0.953, 0.923, 6.5 p.p., 8.5 p.p. | `07_validacion_frente_a_experto` | `comparacion_app_vs_experto.json` → `severidad` |
+| Bland–Altman: sesgo y límites de acuerdo (Tabla 2, Figura 4) | −5.4 p.p., [−18.3, 7.5] p.p. | `07_validacion_frente_a_experto` | `comparacion_app_vs_experto.json` → `severidad.bias`, `loa_low`, `loa_high` |
 | Categoría de afección, app frente a experto, y McNemar | 0.917 frente a 0.883; p = 0.754 | `07_validacion_frente_a_experto` | `comparacion_app_vs_experto.json` → `patogeno` |
 | Predicción por hoja de la validación experta | 60 hojas, 10 por clase | `07_validacion_frente_a_experto` | `validacion_experto_predicciones.csv` |
 | Costo computacional: parámetros, MACs, tamaño | Tabla 3 | `06_exportacion_tflite` | `model_metadata.json` y tamaño de los `.tflite` |
@@ -75,12 +75,12 @@ Orden de ejecución en Google Colab o Kaggle con GPU:
 1. `01_preparacion_datos` genera `splits/`.
 2. `02_entrenamiento_segmentacion` produce `model_seg.keras`. **Debe ejecutarse antes que `03` y `04`**, porque genera la hoja aislada que constituye su segunda entrada.
 3. `03_entrenamiento_m1_estado_sanitario` y `04_entrenamiento_m2_patogeno`.
-4. `05_evaluacion_modelos` produce las tablas 1 y 2.
+4. `05_evaluacion_modelos` produce las métricas de M1 y M2 de la Tabla 1 y la matriz de confusión de la Figura 2.
 5. `06_exportacion_tflite` produce los modelos desplegables y la tabla 3.
-6. `07_validacion_frente_a_experto` ejecuta la cascada completa sobre las hojas evaluadas por el experto.
-7. `08`–`11` producen baselines, ablación y verificación al presupuesto completo (tabla 5).
+6. `07_validacion_frente_a_experto` ejecuta la cascada completa sobre las hojas evaluadas por el experto y produce la Tabla 2 y la Figura 4.
+7. `08`–`11` producen baselines, ablación y verificación al presupuesto completo (Tabla 6).
 8. `12_calibracion_probabilidades` produce ECE, MCE y Brier.
-9. `13_evaluacion_variantes_exportadas` produce la tabla 4.
+9. `13_evaluacion_variantes_exportadas` produce las tablas 4 y 5 y las métricas del segmentador de la Tabla 1.
 
 Los notebooks `08` a `11` guardan sus resultados por configuración y semilla, y omiten las combinaciones ya calculadas: pueden reanudarse tras una desconexión.
 
@@ -88,7 +88,7 @@ El detalle operativo, incluido el despliegue de los modelos al backend y a la ap
 
 ## 4. Alcance de la evidencia
 
-Estas afirmaciones se apoyan en evidencia externa al repositorio y están declaradas como limitaciones en el propio manuscrito:
+Estas afirmaciones se apoyan en evidencia externa al repositorio y están declaradas como limitaciones en el propio artículo:
 
 - La validación experta empleó **60 hojas y un solo evaluador**, sin acuerdo inter-evaluador. La verdad de campo de la categoría de afección proviene de la etiqueta del conjunto de datos, no de diagnóstico de laboratorio.
 - **No hay validación con imágenes propias de Santa Cruz**; la aplicabilidad regional es plausible pero no demostrada.

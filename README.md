@@ -3,7 +3,7 @@
 
   <h1>Glycine Vision DSS</h1>
 
-  <p><strong>Triaje fitosanitario de soya en el teléfono del productor: detecta la enfermedad, mide su severidad y ajusta el tratamiento al clima, sin conexión.</strong></p>
+  <p><strong>Triaje fitosanitario de soya en el teléfono del productor: clasifica la afección foliar, mide su severidad y ofrece orientaciones de manejo complementarias, con inferencia en el propio dispositivo.</strong></p>
 
   <p>
     <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/c%C3%B3digo-MIT-blue.svg" /></a>
@@ -15,9 +15,9 @@
 
 ---
 
-El diagnóstico foliar de soya depende hoy de inspección visual o de laboratorio: caro, lento y poco accesible en campo. Glycine Vision encadena tres modelos que corren **en el propio dispositivo** para dar un diagnóstico trazable en menos de 200 ms por hoja, sin enviar una sola imagen a ningún servidor.
+La identificación de afecciones foliares en soya depende hoy de inspección visual o de laboratorio, y la valoración visual de la severidad varía con la experiencia del evaluador. Glycine Vision encadena tres modelos que corren **en el propio dispositivo** para dar un resultado trazable sin enviar la imagen a ningún servidor.
 
-Sobre conjuntos de prueba independientes alcanza **0.980** de exactitud en el estado sanitario, **0.969** en la categoría de afección foliar y una concordancia de severidad con criterio experto de **r = 0.953** (MAE 6.5 %).
+Sobre conjuntos de prueba reservados alcanza **0.980** de exactitud en el estado sanitario y **0.969** en la categoría de afección foliar. Frente a un evaluador experto, la severidad estimada concuerda con **r = 0.953** y un MAE de 6.5 puntos porcentuales.
 
 > **Herramienta de apoyo, no de diagnóstico.** Las recomendaciones son orientativas y no sustituyen al criterio agronómico ni al análisis de laboratorio. Léase [Uso responsable](#uso-responsable) antes de aplicar cualquier producto fitosanitario.
 
@@ -55,7 +55,7 @@ Dos decisiones de diseño sostienen el resto:
 
 **Severidad sin red neuronal.** El porcentaje de área afectada se calcula con umbrales sobre L\*, a\* y b\* dentro de la región segmentada, separando clorosis, necrosis y pérdida de tejido foliar. Es interpretable y auditable píxel a píxel, a cambio de requerir recalibración si cambian mucho las condiciones de captura.
 
-La aplicación consulta además Open-Meteo y desplaza el nivel de severidad un escalón según reglas específicas por categoría, sin que ello altere el diagnóstico.
+La aplicación consulta además Open-Meteo y una base de conocimiento para generar orientaciones fitosanitarias complementarias; las reglas climáticas pueden desplazar el nivel de severidad un escalón según la categoría, sin alterar la clasificación. Estas salidas son información de apoyo, no una prescripción agronómica.
 
 ## Resultados
 
@@ -65,9 +65,9 @@ La aplicación consulta además Open-Meteo y desplaza el nivel de severidad un e
 | Estado sanitario | Exactitud (recall clase enferma) | 0.980 (1.000) | 0.960–0.995 |
 | Categoría de afección | Exactitud / F1 macro | 0.969 / 0.968 | 0.949–0.986 |
 
-Frente a un evaluador experto sobre 60 hojas, la severidad concordó con r = 0.953 y CCC = 0.923, y el diagnóstico resultó estadísticamente indistinguible (0.917 frente a 0.883; McNemar p = 0.754).
+Frente a un evaluador experto sobre 60 hojas, la severidad concordó con r = 0.953 y CCC = 0.923, con un MAE de 6.5 y un RMSE de 8.5 puntos porcentuales; el análisis de Bland–Altman muestra un sesgo de −5.4 puntos porcentuales, con límites de acuerdo entre −18.3 y 7.5. En la categoría de afección, la aplicación obtuvo 0.917 de exactitud y el evaluador 0.883 frente a las etiquetas del conjunto de datos, sin diferencia estadísticamente significativa (McNemar p = 0.754). Esto no permite afirmar superioridad del sistema sobre el evaluador.
 
-En un Xiaomi 2203129G de gama media, el flujo completo tarda unos **157 ms** por hoja con las variantes int8.
+En un Xiaomi 2203129G, con `benchmark_model` de TensorFlow Lite, cuatro hilos y las variantes int8 medidas por separado, la latencia media fue de 126 ms para el segmentador, 19 ms para M1 y 12 ms para M2. No es una medición extremo a extremo de la configuración que usa la aplicación, que ejecuta M2 en float32.
 
 > Estas métricas provienen de un corpus que combina ocho fuentes públicas **sin partición por procedencia**, por lo que reflejan desempeño interno del corpus y no evidencia de generalización a dominios nuevos. Cada cifra es rastreable hasta el notebook que la produce en [`docs/trazabilidad.md`](docs/trazabilidad.md).
 
@@ -186,13 +186,32 @@ El proyecto combina tres componentes con condiciones distintas. No pueden unific
 | Componente | Licencia | Alcance |
 |---|---|---|
 | Código (app, backend, notebooks) | [MIT](LICENSE) | Uso libre con atribución |
-| Manuscrito | CC BY 4.0 | Declarado en el propio artículo |
+| Artículo publicado | CC BY 4.0 | Declarado en el propio artículo |
 | Conjunto de datos curado | Indeterminada, no comercial | Véase [`docs/dataset-card.md`](docs/dataset-card.md) |
 | Modelos entrenados | Heredan la condición del conjunto de datos | Uso académico |
 
 El conjunto de datos hereda **CC BY-NC-SA 4.0** de PlantVillage e incluye dos fuentes sin licencia declarada, por lo que **no debe asumirse reutilizable comercialmente**.
 
 ## Cómo citar
+
+Si usa este trabajo, cite el artículo:
+
+> Ramírez Vallejos, A., & Jaldin Torrico, E. (2026). Visión computacional móvil para triaje y cuantificación del daño foliar en soya. *Revista 3i Ingeniería, Innovación, Investigación*, *5*(2), 225–246. https://doi.org/10.70448/revista3i.v5i2.231
+
+```bibtex
+@article{ramirez_jaldin_2026_glycine_vision,
+  author  = {Ramírez Vallejos, Alejandro and Jaldin Torrico, Edgar},
+  title   = {Visión computacional móvil para triaje y cuantificación del daño foliar en soya},
+  journal = {Revista 3i Ingeniería, Innovación, Investigación},
+  volume  = {5},
+  number  = {2},
+  pages   = {225--246},
+  year    = {2026},
+  doi     = {10.70448/revista3i.v5i2.231}
+}
+```
+
+Para citar el software en la versión usada en el artículo:
 
 ```bibtex
 @software{jaldin_ramirez_2026_glycine_vision,

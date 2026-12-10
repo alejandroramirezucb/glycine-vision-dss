@@ -31,7 +31,7 @@ imagen ─> Shades-of-Gray ─> M_seg ─> hoja aislada ─> M1 ─┬─ sana �
 | Normalización | Shades-of-Gray, p = 6 | RGB | RGB corregido | `preprocessor.py` |
 | Segmentación | U-Net ResNet50 | 256 × 256 | Máscara binaria | `segmenter.py` |
 | Estado sanitario | EfficientNetB1 | 240 × 240 × 2 | Sigmoide | `classifier.py` |
-| Patógeno | EfficientNetB0 | 224 × 224 × 2 | Softmax de 5 | `classifier.py` |
+| Categoría de afección | EfficientNetB0 | 224 × 224 × 2 | Softmax de 5 | `classifier.py` |
 | Severidad | Reglas CIELab | Región segmentada | Porcentaje y componentes | `leaf_analyzer.py` |
 
 El encadenamiento lo orquesta `diagnosis.py`.
@@ -77,7 +77,7 @@ La conversión a float32 es exacta: verifica que la exportación no introduce er
 
 Las salidas enteras se convierten a probabilidad con los parámetros reales del tensor, `(q − zero_point) × scale`, no con una división fija. En los modelos exportados aquí `scale = 1/256`, de modo que dividir entre 255 introducía un sesgo sistemático del 0.39 %. No alteraba ninguna decisión —tanto el `argmax` del segmentador y de M2 como el umbral de M1 son invariantes a un reescalado monótono— pero sí las confianzas mostradas al usuario. `scripts/verificar_paridad.py` comprueba la equivalencia contra el intérprete de referencia.
 
-Por eso la configuración desplegada usa **segmentador e M1 en int8 y M2 en float32**. Es una decisión guiada por la medición, no por la preferencia de empaquetar todo igual.
+Por eso la configuración desplegada usa **segmentador y M1 en int8 y M2 en float32**. Es una decisión guiada por la medición, no por la preferencia de empaquetar todo igual.
 
 Durante el desarrollo, una versión anterior de M1 en int8 colapsaba a predecir siempre la misma clase (exactitud 0.500). La causa era que el conjunto representativo de calibración tomaba las primeras N imágenes de una lista ordenada por clase, de modo que **todas pertenecían a la misma**. Un conjunto representativo desbalanceado no degrada el modelo de forma gradual: lo rompe. La corrección está en `_cls_samples()` del notebook `06`.
 

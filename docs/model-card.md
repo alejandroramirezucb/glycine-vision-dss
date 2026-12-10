@@ -17,7 +17,7 @@ base_model:
 
 # Glycine Vision: modelos de triaje fitosanitario en soya
 
-Modelos del sistema **Glycine Vision**, un asistente móvil de apoyo al triaje fitosanitario en soya (*Glycine max*) que segmenta la hoja, determina su estado sanitario, asigna la categoría de afección y estima la severidad foliar con inferencia local, sin conexión.
+Modelos del sistema **Glycine Vision**, un asistente móvil de apoyo al triaje fitosanitario en soya (*Glycine max*) que segmenta la hoja, determina su estado sanitario, asigna la categoría de afección y estima la severidad foliar con inferencia local en el dispositivo.
 
 Entrenados sobre [`soybean_image_dataset`](https://huggingface.co/datasets/alejandroramirezucb/soybean_image_dataset). Código y notebooks de reproducción en [glycine-vision-dss](https://github.com/alejandroramirezucb/glycine-vision-dss).
 
@@ -43,20 +43,20 @@ La severidad no la produce una red: se calcula con reglas de color en CIELab den
 
 ## Archivos
 
-| Archivo | Variante | Tamaño |
+| Archivo | Variante | Tamaño (MB, 1 MB = 10⁶ bytes) |
 |---|---|---|
-| `model_seg.keras` | Keras | 491 MB |
-| `model_seg.tflite` · `model_seg_int8.tflite` | TFLite float32 · int8 | 167 MB · 42 MB |
-| `model1_binary.keras` | Keras | 60 MB |
-| `model1.tflite` · `model1_int8.tflite` | TFLite float32 · int8 | 27 MB · 9 MB |
-| `model2_pathogen.keras` | Keras | 48 MB |
-| `model2.tflite` · `model2_int8.tflite` | TFLite float32 · int8 | 18 MB · 6 MB |
+| `model_seg.keras` | Keras | 515.87 |
+| `model_seg.tflite` · `model_seg_int8.tflite` | TFLite float32 · int8 | 175.38 · 44.66 |
+| `model1_binary.keras` | Keras | 63.34 |
+| `model1.tflite` · `model1_int8.tflite` | TFLite float32 · int8 | 28.77 · 9.35 |
+| `model2_pathogen.keras` | Keras | 50.70 |
+| `model2.tflite` · `model2_int8.tflite` | TFLite float32 · int8 | 18.73 · 6.15 |
 | `labels_m1.txt` · `labels_m2.txt` | Orden de clases | — |
 | `model_metadata.json` | Contrato de entradas y salidas | — |
 
 ## Desempeño
 
-Sobre el conjunto de prueba independiente:
+Sobre los conjuntos de prueba reservados (Tabla 1 del artículo):
 
 | Modelo | Métrica | Valor | IC 95 % |
 |---|---|---|---|
@@ -64,9 +64,9 @@ Sobre el conjunto de prueba independiente:
 | M1 | Exactitud (recall clase enferma) | 0.980 (1.000) | 0.960–0.995 |
 | M2 | Exactitud / F1 macro | 0.969 / 0.968 | 0.949–0.986 |
 
-**Calibración.** Ambos clasificadores están bien calibrados (ECE < 0.05). M1 es ligeramente sobreconfiado (0.986 frente a 0.980 de exactitud) y M2 subconfiado (0.935 frente a 0.969), un sesgo conservador deseable en triaje.
+**Calibración.** M1 tiene un ECE de 0.011 y un Brier de 0.016, con una confianza media de 0.986 frente a 0.980 de exactitud. M2 tiene un ECE de 0.039 y un Brier de 0.049, con una confianza media de 0.935 frente a 0.969. El error máximo de calibración alcanza 0.63 en M1 y 0.55 en M2, en intervalos de confianza con pocas observaciones, así que las probabilidades individuales deben interpretarse con cautela. La confianza mostrada es una salida del modelo, no una probabilidad fitopatológica confirmada.
 
-**Costo en dispositivo.** En un Xiaomi 2203129G de gama media, con variantes int8, cuatro hilos y `benchmark_model` de TensorFlow Lite: 126 ms (M_seg), 19 ms (M1) y 12 ms (M2). El flujo completo suma unos 157 ms por hoja.
+**Costo en dispositivo.** En un Xiaomi 2203129G de gama media, con variantes int8, cuatro hilos y `benchmark_model` de TensorFlow Lite: 126 ms (M_seg), 19 ms (M1) y 12 ms (M2), con picos de memoria de 120, 54 y 40 MB. Son mediciones de cada modelo por separado, no del flujo extremo a extremo de la configuración desplegada.
 
 ### Efecto de la cuantización
 
@@ -74,8 +74,9 @@ Sobre el conjunto de prueba independiente:
 |---|---|---|---|
 | M1 (F1) | 0.980 | 0.980 | 0.975 (−0.005) |
 | M2 (F1) | 0.968 | 0.968 | 0.928 (−0.040) |
+| M_seg (recall de hoja) | 0.9739 | 0.9739 | 0.9736 (−0.0003) |
 
-La conversión a float32 es exacta. La cuantización entera es prácticamente gratuita en M1 y costosa en M2, así que la **configuración desplegada** usa M_seg e M1 en int8 y **M2 en float32**.
+La conversión a float32 conserva las métricas. La cuantización entera apenas cambia M_seg y M1 y le cuesta 0.040 de F1 a M2, así que la **configuración desplegada** usa M_seg y M1 en int8 y **M2 en float32**.
 
 ## Preprocesamiento
 
@@ -90,7 +91,7 @@ La implementación de referencia está en `backend/inference/` del repositorio.
 
 ## Uso previsto
 
-Apoyo al triaje fitosanitario en campo: orientar al productor sobre qué hoja merece atención y con qué urgencia. Las recomendaciones de tratamiento que deriva el sistema son orientativas y deben verificarse contra la etiqueta del producto y la normativa local antes de cualquier aplicación.
+Herramienta preliminar de apoyo al triaje y al monitoreo foliar: orientar sobre qué hoja merece atención y con qué urgencia. Las orientaciones fitosanitarias que genera el sistema son información complementaria, no una prescripción agronómica; una predicción no basta para decidir la aplicación de un producto.
 
 ## Limitaciones
 
@@ -106,5 +107,9 @@ Apoyo al triaje fitosanitario en campo: orientar al productor sobre qué hoja me
 Los modelos derivan de un conjunto de datos con licencias mixtas, que incluye una fuente **CC BY-NC-SA 4.0** y dos sin licencia declarada. En consecuencia se distribuyen para **investigación académica, sin uso comercial**; véase la [tarjeta del conjunto de datos](https://huggingface.co/datasets/alejandroramirezucb/soybean_image_dataset). El código del proyecto se publica bajo MIT.
 
 ## Cita
+
+> Ramírez Vallejos, A., & Jaldin Torrico, E. (2026). Visión computacional móvil para triaje y cuantificación del daño foliar en soya. *Revista 3i Ingeniería, Innovación, Investigación*, *5*(2), 225–246. https://doi.org/10.70448/revista3i.v5i2.231
+
+Modelos:
 
 > Jaldín Torrico, E., & Ramírez Vallejos, A. (2026b). *Glycine Vision: modelos de triaje fitosanitario en soya* [Modelo]. Hugging Face. https://huggingface.co/alejandroramirezucb/glycine-vision-models

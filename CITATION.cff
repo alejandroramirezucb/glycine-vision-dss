@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Glycine Vision DSS"
-abstract: "Sistema movil de apoyo al triaje fitosanitario en soya (Glycine max): segmentacion de hoja, clasificacion sana/enferma y de patogeno, y estimacion de severidad foliar por reglas CIELab, con inferencia local con TensorFlow Lite."
+abstract: "Sistema movil de apoyo al triaje fitosanitario en soya (Glycine max): segmentacion de hoja, clasificacion del estado sanitario (sana/enferma) y de la categoria de afeccion foliar, y estimacion de severidad foliar por reglas CIELab, con inferencia local con TensorFlow Lite."
 type: software
 authors:
   - given-names: "Edgar"
@@ -13,7 +13,7 @@ authors:
     email: alejandro.ramirez.v@ucb.edu.bo
 license: MIT
 version: 1.0.0
-date-released: "2026-07-14"
+date-released: "2026-12-10"
 keywords:
   - soja
   - fitopatologia
@@ -31,7 +31,7 @@ preferred-citation:
     - given-names: "Edgar"
       family-names: "Jaldin Torrico"
       orcid: "https://orcid.org/0009-0005-5329-4908"
-  journal: "Revista 3i"
+  journal: "Revista 3i Ingeniería, Innovación, Investigación"
   volume: 5
   issue: "2"
   start: 225

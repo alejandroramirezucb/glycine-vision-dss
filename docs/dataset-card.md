@@ -99,7 +99,7 @@ Este conjunto **deriva** de fuentes con condiciones mixtas:
 
 En consecuencia, la licencia del conjunto **no puede determinarse con certeza y, como mínimo, excluye el uso comercial**; se declara como `unknown`. Se comparte con fines de investigación académica y se solicita atribución a los autores originales. Antes de cualquier reutilización, verifica la licencia de cada fuente en su página de origen.
 
-Esta licencia aplica **solo a los datos**. El código del proyecto se distribuye bajo MIT y el manuscrito bajo CC BY 4.0.
+Esta licencia aplica **solo a los datos**. El código del proyecto se distribuye bajo MIT y el [artículo publicado](https://doi.org/10.70448/revista3i.v5i2.231) bajo CC BY 4.0.
 
 ## Cita
 

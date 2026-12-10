@@ -5,8 +5,18 @@ El proyecto sigue [versionado semántico](https://semver.org/lang/es/).
 
 ## [No publicado]
 
+## [1.0.0] — 2026-12-10
+
+Versión citada en el artículo *Visión computacional móvil para triaje y cuantificación del daño foliar en soya* (Ramírez Vallejos y Jaldin Torrico, 2026), Revista 3i, 5(2), 225–246, [doi:10.70448/revista3i.v5i2.231](https://doi.org/10.70448/revista3i.v5i2.231). Los resultados numéricos que respaldan el artículo se publican en el release `v1.0-paper`.
+
 ### Añadido
 
+- Cascada de tres modelos: segmentación hoja–fondo (U-Net ResNet50) y dos clasificadores de doble entrada, estado sanitario (EfficientNetB1) y categoría de afección foliar en cinco clases (EfficientNetB0).
+- Estimación de severidad foliar por reglas de color en CIELab, con desagregación en clorosis, necrosis y pérdida de tejido foliar.
+- Aplicación Flutter con inferencia local y orientaciones fitosanitarias complementarias que incorporan información meteorológica de Open-Meteo.
+- Backend FastAPI opcional con los mismos modelos, distribuido en Docker.
+- Trece notebooks de reproducción, de la preparación de datos a la evaluación de las variantes exportadas.
+- Conjunto de datos curado y modelos entrenados publicados en Hugging Face; resultados numéricos en el release `v1.0-paper`.
 - Integración continua en GitHub Actions: análisis de la app Flutter, lint y formato del backend con Ruff, y validación de los notebooks.
 - `scripts/validar_notebooks.py`: comprueba que los notebooks sean JSON válido, que sus celdas de código tengan sintaxis correcta y que no contengan comentarios.
 - Plantillas de incidencia y de pull request, `.editorconfig` y configuración de Ruff en `pyproject.toml`.
@@ -17,6 +27,8 @@ El proyecto sigue [versionado semántico](https://semver.org/lang/es/).
 
 ### Cambiado
 
+Respecto de la versión preliminar etiquetada como `v1.0-paper` el 2026-08-09:
+
 - El notebook 07 calcula `patogeno_app` ejecutando la cascada real `M_seg → M1 → M2` en lugar de leerlo de un registro previo, y verifica que las hojas evaluadas por el experto no provengan del conjunto de entrenamiento.
 - Las salidas cuantizadas se convierten con los parámetros reales del tensor, `(q − zero_point) × scale`, en el backend y en la aplicación. La fórmula anterior dividía entre 255 cuando la escala real es 1/256, un sesgo sistemático del 0.39 % en las confianzas mostradas.
 - **La aplicación ya no calcula dosis, intervalos ni mezclas de productos.** La base de conocimiento pasa a `schema_version` 3.0 y entrega orientaciones de manejo cuya ejecución corresponde al profesional responsable, contra la etiqueta vigente y el registro del SENASAG.
@@ -26,24 +38,16 @@ El proyecto sigue [versionado semántico](https://semver.org/lang/es/).
 - El backend adopta anotaciones de tipo de PEP 604 (`X | None`) y ordenación de importaciones conforme a Ruff.
 - El recall de hoja del segmentador pasa de 0.977 a **0.974**. El suavizado `+1e-6` del notebook `05` convertía en acierto perfecto (`1e-6/1e-6 = 1.0`) una imagen cuya máscara de referencia estaba vacía; con 368 imágenes eso inflaba la media en exactamente 1/368. Dice e IoU no se veían afectados, porque en ese caso degenerado ambos dan ~0 con y sin suavizado. Ahora esas imágenes se descartan y el notebook informa cuántas.
 - Las métricas del segmentador se citan desde `evaluacion_variantes_mseg.csv`, que evalúa las tres variantes exportadas sobre el mismo conjunto reservado, en lugar de `mseg_test_metrics.json`.
+- La documentación, el `README` y `CITATION.cff` se alinean con el artículo publicado: título, numeración de tablas (la ablación es la Tabla 6 y el segmentador por variante, la Tabla 5), errores de severidad en puntos porcentuales y tamaños de modelo en megabytes decimales.
+- Las latencias de `benchmark_model` se informan por modelo y no se suman como tiempo extremo a extremo, porque corresponden a las variantes int8 medidas por separado y no a la configuración mixta de la aplicación.
+- El `README` enlaza el artículo por su DOI en lugar del manuscrito.
+- La aplicación muestra "Clasificando afección foliar..." y "No se detectaron afecciones foliares", en lugar de hablar de enfermedades, porque una de las cinco categorías corresponde a daño por plagas o insectos.
 
 ### Eliminado
 
 - `DoseCalculator` y `TreatmentDose`, que calculaban cantidades de producto por hectárea.
 - Los widgets `SeverityPanel` y `DiseaseSummaryBanner`, que no se referenciaban desde ninguna pantalla.
+- `paper/articulo-cientifico.docx` y `paper/articulo-cientifico.pdf`: el artículo publicado se consulta en la revista.
 
-## [1.0.0] — 2026-08-09
-
-Versión que acompaña al artículo *Detección móvil de enfermedades y severidad foliar en soya*.
-
-### Añadido
-
-- Cascada de tres modelos: segmentación hoja–fondo (U-Net ResNet50) y dos clasificadores de doble entrada, estado sanitario (EfficientNetB1) y categoría de afección foliar en cinco clases (EfficientNetB0).
-- Estimación de severidad foliar por reglas de color en CIELab, con desagregación en clorosis, necrosis y pérdida de tejido foliar.
-- Aplicación Flutter con inferencia local sin conexión y recomendaciones ajustadas al clima mediante Open-Meteo.
-- Backend FastAPI opcional con los mismos modelos, distribuido en Docker.
-- Trece notebooks de reproducción, de la preparación de datos a la evaluación de las variantes exportadas.
-- Conjunto de datos curado y modelos entrenados publicados en Hugging Face; resultados numéricos en el release `v1.0-paper`.
-
-[No publicado]: https://github.com/alejandroramirezucb/glycine-vision-dss/compare/v1.0-paper...HEAD
-[1.0.0]: https://github.com/alejandroramirezucb/glycine-vision-dss/releases/tag/v1.0-paper
+[No publicado]: https://github.com/alejandroramirezucb/glycine-vision-dss/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/alejandroramirezucb/glycine-vision-dss/releases/tag/v1.0.0
