@@ -3,7 +3,7 @@
 
   <h1>Glycine Vision DSS</h1>
 
-  <p><strong>Triaje fitosanitario de soya en el teléfono del productor: clasifica la afección foliar, mide su severidad y ofrece orientaciones de manejo complementarias, con inferencia en el propio dispositivo.</strong></p>
+  <p><strong>Sistema móvil de apoyo al triaje fitosanitario en soya (<em>Glycine max</em>): segmentación de la hoja, clasificación del estado sanitario y de la categoría de afección foliar, y cuantificación de la severidad, con inferencia en el propio dispositivo.</strong></p>
 
   <p>
     <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/c%C3%B3digo-MIT-blue.svg" /></a>
@@ -15,7 +15,7 @@
 
 ---
 
-La identificación de afecciones foliares en soya depende hoy de inspección visual o de laboratorio, y la valoración visual de la severidad varía con la experiencia del evaluador. Glycine Vision encadena tres modelos que corren **en el propio dispositivo** para dar un resultado trazable sin enviar la imagen a ningún servidor.
+La identificación de afecciones foliares en soya se basa habitualmente en la inspección visual o en el análisis de laboratorio, y la valoración visual de la severidad varía con la experiencia del evaluador. Glycine Vision encadena tres modelos que se ejecutan **en el propio dispositivo** y produce un resultado trazable sin transmitir la imagen.
 
 Sobre conjuntos de prueba reservados alcanza **0.980** de exactitud en el estado sanitario y **0.969** en la categoría de afección foliar. Frente a un evaluador experto, la severidad estimada concuerda con **r = 0.953** y un MAE de 6.5 puntos porcentuales.
 
@@ -40,7 +40,7 @@ Sobre conjuntos de prueba reservados alcanza **0.980** de exactitud en el estado
   <img src="docs/assets/pipeline.jpg" alt="Diagrama de actividad del sistema" width="760" />
 </div>
 
-La imagen atraviesa cuatro etapas. Cada una acota el problema de la siguiente, de modo que un fallo temprano no se propaga en silencio.
+El procesamiento consta de cuatro etapas, cada una de las cuales delimita la entrada de la siguiente.
 
 | Etapa | Modelo | Entrada | Salida |
 |---|---|---|---|
@@ -49,11 +49,9 @@ La imagen atraviesa cuatro etapas. Cada una acota el problema de la siguiente, d
 | Categoría de afección | EfficientNetB0, doble entrada | 224 × 224 | Cinco clases operativas |
 | Severidad | Reglas de color en CIELab | Región segmentada | Porcentaje de área afectada |
 
-Dos decisiones de diseño sostienen el resto:
+**Doble entrada.** Cada clasificador recibe la imagen normalizada y la hoja aislada por el segmentador, con el fondo a cero. Ambas ramas comparten codificador y sus vectores se concatenan antes de la cabeza de clasificación. En el estudio de ablación, la hoja aislada es el componente de mayor aporte; sustituirla por la imagen sin segmentar produce un F1 inferior al de la configuración de una sola entrada.
 
-**Doble entrada.** Los clasificadores no ven solo la foto: reciben también la hoja recortada por el segmentador, con el fondo a cero. Ambas ramas comparten codificador y sus vectores se concatenan antes de la cabeza. El estudio de ablación muestra que ese aislamiento es el componente de mayor aporte; sustituirlo por la imagen cruda rinde *peor* que usar una sola entrada.
-
-**Severidad sin red neuronal.** El porcentaje de área afectada se calcula con umbrales sobre L\*, a\* y b\* dentro de la región segmentada, separando clorosis, necrosis y pérdida de tejido foliar. Es interpretable y auditable píxel a píxel, a cambio de requerir recalibración si cambian mucho las condiciones de captura.
+**Severidad sin red neuronal.** El porcentaje de área afectada se calcula con umbrales sobre L\*, a\* y b\* dentro de la región segmentada, separando clorosis, necrosis y pérdida de tejido foliar. El procedimiento es interpretable y auditable a nivel de píxel, y sus umbrales requieren recalibración ante condiciones de captura sustancialmente distintas.
 
 La aplicación consulta además Open-Meteo y una base de conocimiento para generar orientaciones fitosanitarias complementarias; las reglas climáticas pueden desplazar el nivel de severidad un escalón según la categoría, sin alterar la clasificación. Estas salidas son información de apoyo, no una prescripción agronómica.
 
@@ -75,7 +73,7 @@ En un Xiaomi 2203129G, con `benchmark_model` de TensorFlow Lite, cuatro hilos y 
 
 ### Aplicación
 
-Requiere Flutter 3.x, Dart ≥ 3.0 y Android SDK ≥ 31. Los modelos se distribuyen con Git LFS, así que hace falta tenerlo instalado antes de clonar.
+Requiere Flutter 3.x, Dart ≥ 3.0 y Android SDK ≥ 31. Los modelos se distribuyen con Git LFS, que debe instalarse antes de clonar el repositorio.
 
 ```bash
 git lfs install
@@ -102,7 +100,7 @@ pip install -r requirements.txt
 python server.py
 ```
 
-Los modelos del backend no se versionan, así que **tras clonar hay que generarlos** desde `training/outputs/`; si faltan, el servidor aborta al arrancar:
+Los modelos del backend no se versionan y **deben generarse tras clonar** a partir de `training/outputs/`; sin ellos, el servidor no se inicia:
 
 ```bash
 python scripts/desplegar_modelos.py
@@ -158,7 +156,7 @@ glycine-vision-dss/
 └── .github/workflows/    Integración continua
 ```
 
-La implementación de referencia de la inferencia vive en `backend/inference/`: es la fuente de verdad del preprocesamiento, los umbrales y el encadenamiento, y la app replica su comportamiento.
+La implementación de referencia de la inferencia se encuentra en `backend/inference/`, que define el preprocesamiento, los umbrales y el encadenamiento; la aplicación reproduce ese comportamiento.
 
 ## Recursos publicados
 
@@ -177,7 +175,7 @@ El sistema puede influir en decisiones de aplicación de fitosanitarios. Sus rec
 - El sistema **no calcula dosis, intervalos ni mezclas**: entrega orientaciones de manejo cuya ejecución corresponde al profesional responsable, contra la etiqueta vigente y el registro del SENASAG.
 - Deben considerarse el riesgo ambiental, la resistencia y la seguridad del aplicador.
 
-No se ha validado con imágenes propias de Santa Cruz: la aplicabilidad regional es plausible pero **no está demostrada**.
+La evaluación se realizó con imágenes de fuentes públicas; la aplicabilidad a las condiciones de campo de Santa Cruz (Bolivia) no forma parte del alcance de este estudio.
 
 ## Licencias
 
@@ -214,7 +212,7 @@ Si usa este trabajo, cite el artículo:
 Para citar el software en la versión usada en el artículo:
 
 ```bibtex
-@software{jaldin_ramirez_2026_glycine_vision,
+@software{jaldin_ramirez_2026_glycine_vision_dss,
   author  = {Jaldín Torrico, Edgar and Ramírez Vallejos, Alejandro},
   title   = {Glycine Vision DSS},
   version = {1.0.0},

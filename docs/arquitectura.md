@@ -16,7 +16,7 @@ Tres componentes ejecutables comparten una misma definición de la inferencia:
 | `backend/` | FastAPI, TensorFlow Lite | Implementación de referencia y API opcional |
 | `training/` | Keras, Google Colab | Entrenamiento, evaluación y exportación |
 
-`backend/inference/` es la **fuente de verdad** del preprocesamiento, los umbrales y el encadenamiento. La aplicación replica ese comportamiento en Dart y los notebooks lo replican en las celdas de evaluación. Cuando algo cambia ahí, debe cambiar en los tres.
+`backend/inference/` es la **implementación de referencia** del preprocesamiento, los umbrales y el encadenamiento. La aplicación reproduce ese comportamiento en Dart y los notebooks lo reproducen en las celdas de evaluación, de modo que toda modificación debe trasladarse a los tres componentes.
 
 ## La cascada
 
@@ -42,7 +42,7 @@ El encadenamiento lo orquesta `diagnosis.py`.
 
 Los clasificadores reciben dos tensores: la imagen normalizada y esa misma imagen con el fondo puesto a cero según la máscara del segmentador. Ambas ramas pasan por **el mismo codificador** (una sola instancia de EfficientNet, con pesos compartidos) y sus vectores se concatenan antes de la cabeza de clasificación.
 
-El estudio de ablación al presupuesto completo, con tres semillas, mide qué aporta cada pieza:
+El estudio de ablación al presupuesto completo, con tres semillas, cuantifica la contribución de cada componente:
 
 | Configuración | F1 macro | Δ |
 |---|---|---|
@@ -52,19 +52,19 @@ El estudio de ablación al presupuesto completo, con tres semillas, mide qué ap
 | Sin Shades-of-Gray | 0.973 ± 0.007 | +0.004 |
 | Sin promediado de pesos | 0.973 ± 0.005 | +0.004 |
 
-La lectura importante está en la tercera fila: alimentar la segunda rama con la imagen cruda rinde **peor** que no tener segunda rama. El beneficio no viene de duplicar la capacidad, sino de la información complementaria que aporta el fondo eliminado. Es el único componente cuyo efecto supera la variabilidad entre semillas.
+El resultado principal corresponde a la tercera fila: alimentar la segunda rama con la imagen sin segmentar produce un F1 **inferior** al de la configuración de una sola entrada. El beneficio no procede de duplicar la capacidad, sino de la información complementaria que aporta la eliminación del fondo. Es el único componente cuyo efecto supera la variabilidad entre semillas.
 
-Shades-of-Gray y el promediado exponencial de pesos no mejoran la exactitud en este test. En el primer caso es coherente con su propósito: aporta robustez ante iluminación variable, que este conjunto no mide.
+Shades-of-Gray y el promediado exponencial de pesos no mejoran la exactitud en este conjunto de prueba. En el caso de Shades-of-Gray, el resultado es coherente con su propósito, que es aportar robustez ante variaciones de iluminación no representadas en este conjunto.
 
 ### Por qué la severidad no es una red
 
-El porcentaje de área afectada se calcula con umbrales sobre L\*, a\* y b\* dentro de la región segmentada, separando clorosis, necrosis y pérdida de tejido foliar. Se eligió así por tres razones:
+El porcentaje de área afectada se calcula con umbrales sobre L\*, a\* y b\* dentro de la región segmentada, separando clorosis, necrosis y pérdida de tejido foliar. La elección responde a tres criterios:
 
-1. **Auditabilidad.** Cada píxel clasificado como sintomático puede señalarse en la superposición que ve la persona usuaria. Una regresión no ofrece eso.
-2. **Datos.** Anotar severidad píxel a píxel para entrenar una red exigiría un esfuerzo de etiquetado que el proyecto no tenía.
+1. **Auditabilidad.** Cada píxel clasificado como sintomático puede señalarse en la superposición que se presenta a la persona usuaria, propiedad que no ofrece un modelo de regresión.
+2. **Datos.** Entrenar una red de severidad requeriría anotaciones a nivel de píxel, que las fuentes del corpus no proporcionan.
 3. **Coste.** No añade parámetros ni latencia.
 
-El precio es que **los umbrales son fijos**: están calibrados sobre las condiciones de captura del corpus y requieren reajuste manual ante cámaras o iluminaciones muy distintas. Es la limitación más concreta del módulo.
+Como contrapartida, **los umbrales son fijos**: están calibrados sobre las condiciones de captura del corpus y requieren reajuste ante cámaras o condiciones de iluminación sustancialmente distintas.
 
 ### Por qué la cuantización es mixta
 
@@ -73,19 +73,19 @@ El precio es que **los umbrales son fijos**: están calibrados sobre las condici
 | M1 (F1) | 0.980 | 0.980 | 0.975 (−0.005) |
 | M2 (F1) | 0.968 | 0.968 | 0.928 (−0.040) |
 
-La conversión a float32 es exacta: verifica que la exportación no introduce error. La cuantización entera, en cambio, tiene un coste desigual. En M1 es despreciable; en M2 cuesta cuatro puntos de F1, demasiado para la etapa que decide qué categoría de afección se reporta. El segmentador se evalúa en las mismas tres variantes sobre el 25 % reservado de las máscaras COCO, porque es la variante int8 la que se despliega.
+La conversión a float32 conserva las métricas, lo que verifica que la exportación no introduce error. El efecto de la cuantización entera es desigual: en M1 es despreciable y en M2 reduce el F1 en 0.040, en la etapa que determina la categoría de afección. El segmentador se evalúa en las mismas tres variantes sobre el 25 % reservado de las máscaras COCO, dado que la variante desplegada es la int8.
 
-Las salidas enteras se convierten a probabilidad con los parámetros reales del tensor, `(q − zero_point) × scale`, no con una división fija. En los modelos exportados aquí `scale = 1/256`, de modo que dividir entre 255 introducía un sesgo sistemático del 0.39 %. No alteraba ninguna decisión —tanto el `argmax` del segmentador y de M2 como el umbral de M1 son invariantes a un reescalado monótono— pero sí las confianzas mostradas al usuario. `scripts/verificar_paridad.py` comprueba la equivalencia contra el intérprete de referencia.
+Las salidas enteras se convierten a probabilidad con los parámetros del tensor, `(q − zero_point) × scale`; en los modelos exportados, `scale = 1/256`. `scripts/verificar_paridad.py` comprueba la equivalencia con el intérprete de referencia de TensorFlow Lite.
 
-Por eso la configuración desplegada usa **segmentador y M1 en int8 y M2 en float32**. Es una decisión guiada por la medición, no por la preferencia de empaquetar todo igual.
+En consecuencia, la configuración desplegada usa **el segmentador y M1 en int8 y M2 en float32**.
 
-Durante el desarrollo, una versión anterior de M1 en int8 colapsaba a predecir siempre la misma clase (exactitud 0.500). La causa era que el conjunto representativo de calibración tomaba las primeras N imágenes de una lista ordenada por clase, de modo que **todas pertenecían a la misma**. Un conjunto representativo desbalanceado no degrada el modelo de forma gradual: lo rompe. La corrección está en `_cls_samples()` del notebook `06`.
+El conjunto representativo que calibra la cuantización se muestrea de forma **balanceada por clase** (`_cls_samples()` en el notebook `06`), porque un conjunto representativo compuesto por imágenes de una sola clase produce un modelo cuantizado que predice siempre esa clase.
 
 ### Por qué el clima no toca el diagnóstico
 
-El servicio climático consulta temperatura, humedad, precipitación y punto de rocío, y con reglas específicas por categoría desplaza el **nivel de severidad** un escalón y adelanta o retrasa la ventana estimada de aparición. No modifica en ningún caso qué categoría se identificó.
+El servicio climático consulta la temperatura, la humedad relativa y la precipitación, y mediante reglas específicas por categoría desplaza el **nivel de severidad** un escalón y adelanta o retrasa la ventana estimada de aparición. En ningún caso modifica la categoría identificada.
 
-La separación es deliberada: el diagnóstico debe poder auditarse contra la imagen, y mezclar en él una señal externa lo haría irreproducible.
+La separación es deliberada: la clasificación debe poder auditarse frente a la imagen, y la incorporación de una señal externa impediría reproducirla.
 
 ## Arquitectura de la aplicación
 
@@ -98,13 +98,13 @@ La separación es deliberada: el diagnóstico debe poder auditarse contra la ima
 | `infrastructure/` | TFLite, Open-Meteo, base de tratamientos | `domain` |
 | `presentation/` | Pantallas y widgets | `application`, `domain` |
 
-Esta disposición permite sustituir la fuente climática o el motor de inferencia sin tocar la lógica de diagnóstico.
+Esta disposición permite sustituir la fuente climática o el motor de inferencia sin modificar la lógica de diagnóstico.
 
-## Limitaciones estructurales
+## Limitaciones
 
-Estas no son defectos por corregir en una versión menor: son propiedades del diseño actual.
+Las siguientes propiedades se derivan del diseño del sistema y delimitan su ámbito de aplicación.
 
-- **Sin partición por procedencia.** Las métricas reflejan desempeño interno del corpus, no generalización a dominios nuevos.
-- **Umbrales CIELab fijos**, con la recalibración manual que eso implica.
-- **Modelos empaquetados, sin actualización remota.** Es una decisión de seguridad, pero obliga a publicar una versión de la app para corregir un modelo.
-- **Cinco categorías de afección.** Una enfermedad fuera de esas clases se asignará a la más parecida, con confianza posiblemente alta.
+- **Particiones no estratificadas por procedencia.** Las métricas reflejan el desempeño interno del corpus, no la generalización a dominios nuevos.
+- **Umbrales CIELab fijos**, que requieren recalibración ante condiciones de captura distintas.
+- **Modelos empaquetados, sin actualización remota.** Es una decisión de seguridad; la actualización de un modelo requiere distribuir una nueva versión de la aplicación.
+- **Cinco categorías de afección cerradas.** Una afección no representada en ellas se asigna a la categoría más próxima, posiblemente con confianza alta.

@@ -6,8 +6,7 @@ Los notebooks están en `training/notebooks/`, sus salidas en `training/outputs/
 
 ## 1. Resultados cuantitativos
 
-Las métricas del segmentador provienen de `evaluacion_variantes_mseg.csv`, que evalúa las tres variantes exportadas sobre el mismo conjunto reservado. Sustituye a `mseg_test_metrics.json`, cuyo recall estaba inflado por una imagen con máscara de referencia vacía (véase el registro de cambios).
-
+Las métricas del segmentador provienen de `evaluacion_variantes_mseg.csv`, que evalúa las tres variantes exportadas sobre el mismo conjunto reservado.
 
 | Afirmación | Valor | Notebook | Evidencia |
 |---|---|---|---|
@@ -88,10 +87,10 @@ El detalle operativo, incluido el despliegue de los modelos al backend y a la ap
 
 ## 4. Alcance de la evidencia
 
-Estas afirmaciones se apoyan en evidencia externa al repositorio y están declaradas como limitaciones en el propio artículo:
+El alcance de la evidencia se delimita del modo siguiente:
 
 - La validación experta empleó **60 hojas y un solo evaluador**, sin acuerdo inter-evaluador. La verdad de campo de la categoría de afección proviene de la etiqueta del conjunto de datos, no de diagnóstico de laboratorio.
-- **No hay validación con imágenes propias de Santa Cruz**; la aplicabilidad regional es plausible pero no demostrada.
-- **No existe partición por procedencia**. La deduplicación evita duplicados exactos y cercanos, pero cada fuente está repartida entre entrenamiento y prueba, por lo que las métricas reflejan desempeño interno del corpus.
+- La evaluación emplea imágenes de fuentes públicas; la aplicabilidad a las condiciones de campo de **Santa Cruz (Bolivia)** queda fuera del alcance del estudio.
+- Las particiones son aleatorias y **no se estratifican por procedencia**. La deduplicación elimina duplicados exactos y cercanos, y cada fuente está representada en entrenamiento y en prueba, por lo que las métricas reflejan el desempeño interno del corpus.
 - La medición de latencia y memoria corresponde a **un único dispositivo** y se realizó con la herramienta oficial `benchmark_model` de TensorFlow Lite, fuera del repositorio.
-- Los **umbrales CIELab son fijos**: están calibrados sobre las condiciones de captura del corpus y requieren reajuste ante condiciones distintas.
+- Los **umbrales CIELab son fijos** y están calibrados sobre las condiciones de captura del corpus; su uso en condiciones distintas requiere recalibración.

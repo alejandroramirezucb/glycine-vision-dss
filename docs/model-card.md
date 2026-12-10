@@ -80,7 +80,7 @@ La conversión a float32 conserva las métricas. La cuantización entera apenas 
 
 ## Preprocesamiento
 
-Reproducirlo con exactitud es indispensable: las métricas anteriores no se sostienen con otro preprocesamiento.
+Las métricas reportadas corresponden a este preprocesamiento, que debe reproducirse con exactitud.
 
 1. **Shades-of-Gray** sobre la imagen RGB: norma de Minkowski *p* = 6, con la ganancia acotada a [0.6, 1.6].
 2. **M_seg** sobre la imagen normalizada a 256 × 256, dividida entre 255. Se conserva el mayor componente conexo.
@@ -91,12 +91,12 @@ La implementación de referencia está en `backend/inference/` del repositorio.
 
 ## Uso previsto
 
-Herramienta preliminar de apoyo al triaje y al monitoreo foliar: orientar sobre qué hoja merece atención y con qué urgencia. Las orientaciones fitosanitarias que genera el sistema son información complementaria, no una prescripción agronómica; una predicción no basta para decidir la aplicación de un producto.
+Herramienta de apoyo al triaje y al monitoreo foliar, orientada a indicar qué hojas requieren atención y con qué prioridad. Las orientaciones fitosanitarias que genera el sistema son información complementaria, no una prescripción agronómica; una predicción no basta para decidir la aplicación de un producto.
 
 ## Limitaciones
 
-- Entrenados con un corpus que combina ocho fuentes públicas **sin partición por procedencia**: las métricas reflejan desempeño interno del corpus, no evidencia de generalización a dominios nuevos.
-- **Sin validación con imágenes propias de Santa Cruz** (Bolivia). La aplicabilidad regional es plausible pero no demostrada.
+- Entrenados con un corpus que combina ocho fuentes públicas, con **particiones no estratificadas por procedencia**: las métricas reflejan el desempeño interno del corpus, no la generalización a dominios nuevos.
+- La evaluación emplea imágenes de fuentes públicas; la aplicabilidad a las condiciones de campo de **Santa Cruz (Bolivia)** queda fuera del alcance del estudio.
 - La verdad de campo de la categoría de afección proviene de las etiquetas del conjunto de datos, no de diagnóstico de laboratorio. Las cinco clases son categorías operativas, no una taxonomía patogénica: la roya es un hongo pero se mantiene separada de las demás fúngicas, y plagas/insectos corresponde a daño por artrópodos, no a un patógeno.
 - Los umbrales CIELab de severidad son fijos y requieren recalibración ante condiciones de captura distintas.
 - El desempeño puede degradarse bajo iluminación extrema u oclusión foliar severa.

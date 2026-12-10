@@ -6,7 +6,7 @@ Antes de empezar, lee el [Código de Conducta](CODE_OF_CONDUCT.md). Para vulnera
 
 ## Antes de escribir código
 
-Revisa las [incidencias abiertas](https://github.com/alejandroramirezucb/glycine-vision-dss/issues) por si la propuesta ya existe. Para cambios de alcance amplio (una arquitectura distinta, una clase de patógeno nueva, un cambio en el contrato de la API) abre una incidencia primero: es más barato discutir el enfoque que descartar una implementación terminada.
+Revisa las [incidencias abiertas](https://github.com/alejandroramirezucb/glycine-vision-dss/issues) por si la propuesta ya existe. Para cambios de alcance amplio (una arquitectura distinta, una clase de patógeno nueva, un cambio en el contrato de la API) abre primero una incidencia para acordar el enfoque antes de implementarlo.
 
 ## Preparar el entorno
 
@@ -44,7 +44,7 @@ Se ejecutan en Google Colab con GPU T4 y la versión de entorno de ejecución 20
 
 ## Convenciones de código
 
-La regla transversal es que **el código no lleva comentarios**. Si un bloque necesita explicación, el problema es el nombre de la función o su tamaño. La justificación metodológica va en celdas markdown de los notebooks o en `docs/`.
+La regla transversal es que **el código no lleva comentarios**: la intención se expresa mediante nombres descriptivos y funciones breves. La justificación metodológica se documenta en celdas markdown de los notebooks o en `docs/`.
 
 ### Dart
 
@@ -97,10 +97,10 @@ python scripts/validar_notebooks.py
 
 **Umbrales de inferencia.** Los valores de `backend/inference/leaf_analyzer.py` y `backend/config.py` están calibrados sobre el corpus de entrenamiento. Modificarlos sin reevaluar invalida las métricas publicadas.
 
-## Qué se agradece especialmente
+## Líneas de contribución de interés
 
-- Correcciones de errores, con descripción del comportamiento esperado frente al observado.
-- Validación con imágenes de campo propias, sobre todo de Santa Cruz: es la limitación más relevante del sistema.
-- Partición por procedencia del conjunto de datos, que hoy no existe.
-- Mejoras de rendimiento con medición antes y después.
+- Reportes de errores, con descripción del comportamiento esperado frente al observado.
+- Evaluación con imágenes de campo, en particular de Santa Cruz (Bolivia).
+- Evaluación con particiones estratificadas por procedencia.
+- Mejoras de rendimiento, con medición antes y después del cambio.
 - Traducciones de la interfaz.

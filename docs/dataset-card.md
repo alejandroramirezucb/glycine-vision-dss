@@ -84,8 +84,8 @@ Este conjunto **deriva** de datasets públicos de investigación. El crédito co
 
 ## Limitaciones
 
-- **No existe partición por procedencia.** Imágenes distintas de una misma planta, sesión o condición de captura pueden quedar repartidas entre entrenamiento y prueba. Las métricas obtenidas con este conjunto deben interpretarse como **desempeño interno del corpus**, no como evidencia de generalización a dominios nuevos. Es la limitación más importante de este conjunto.
-- **No incluye imágenes de Santa Cruz (Bolivia)**, la región a la que apunta el proyecto. La aplicabilidad regional es plausible pero no demostrada.
+- **Particiones no estratificadas por procedencia.** Imágenes distintas de una misma planta, sesión o condición de captura pueden quedar repartidas entre entrenamiento y prueba. Las métricas obtenidas con este conjunto deben interpretarse como **desempeño interno del corpus**, no como evidencia de generalización a dominios nuevos.
+- **Procedencia geográfica.** El conjunto se compone de imágenes de fuentes públicas; la aplicabilidad a las condiciones de campo de Santa Cruz (Bolivia) queda fuera del alcance del estudio.
 - **La verdad de campo de la categoría proviene de las etiquetas de las fuentes originales**, no de diagnóstico de laboratorio.
 - **Las cinco clases son categorías operativas, no una taxonomía patogénica.** La roya (*Phakopsora pachyrhizi*) es un hongo pero se mantiene separada de las demás fúngicas por su relevancia epidemiológica y su signo característico; plagas/insectos corresponde a daño por artrópodos, no a un patógeno.
 - Los umbrales de calidad y el muestreo aleatorio pueden introducir sesgos de selección.

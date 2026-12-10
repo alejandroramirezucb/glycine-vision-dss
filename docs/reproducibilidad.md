@@ -32,7 +32,7 @@ Para la validación frente al experto se requiere además `splits/severity_val/`
 
 ## Orden de ejecución
 
-El grafo de dependencias tiene una sola restricción fuerte, pero es determinante:
+El orden de ejecución está determinado por las dependencias siguientes:
 
 ```
 01 ──> 02 ──┬──> 03 ──┬──> 05 ──> 06 ──> 13
@@ -44,9 +44,9 @@ El grafo de dependencias tiene una sola restricción fuerte, pero es determinant
                  12
 ```
 
-**El segmentador (`02`) debe entrenarse antes que los clasificadores.** M1 y M2 reciben como segunda entrada la hoja aislada que produce ese modelo; sin él, los notebooks `03` y `04` fallan al arrancar.
+**El segmentador (`02`) debe entrenarse antes que los clasificadores.** M1 y M2 reciben como segunda entrada la hoja aislada que produce ese modelo, por lo que los notebooks `03` y `04` lo requieren.
 
-Los notebooks `08` a `11` son costosos: una corrida completa de ablación ocupa alrededor de un día de GPU. Guardan resultados por configuración y semilla en un CSV compartido y omiten las combinaciones ya calculadas, de modo que una desconexión de Colab no obliga a repetir el trabajo. Conviene apuntar ese CSV a Google Drive para que sobreviva al reinicio del entorno.
+Los notebooks `08` a `11` tienen un coste computacional elevado: una ejecución completa de la ablación requiere alrededor de un día de GPU. Guardan los resultados por configuración y semilla en un CSV compartido y omiten las combinaciones ya calculadas, de modo que pueden reanudarse tras una desconexión de Colab. Se recomienda almacenar ese CSV en Google Drive para conservarlo entre sesiones.
 
 ## Notebooks
 
@@ -69,8 +69,8 @@ Los notebooks `08` a `11` son costosos: una corrida completa de ablación ocupa 
 
 El notebook `13` necesita los nueve artefactos de modelo (tres `.keras` y seis `.tflite`) y, para la sección del
 segmentador, `splits/masks/` y `splits/masks_soycotton/`. Su celda de descubrimiento los localiza en Drive,
-imprime un inventario de lo encontrado y aborta indicando cuáles faltan. Si solo faltan los artefactos del
-segmentador, evalúa M1 y M2 y omite esa sección en lugar de interrumpirse.
+imprime un inventario de lo encontrado y se detiene si falta alguno de los artefactos de M1 o M2. Si no
+encuentra los artefactos del segmentador, evalúa M1 y M2 y omite esa sección.
 
 ## Máscaras de segmentación
 
@@ -91,7 +91,7 @@ Tras ejecutar el notebook `06`, los artefactos quedan en `training/outputs/`. Es
 python scripts/desplegar_modelos.py
 ```
 
-Falla de entrada, sin copiar nada a medias, si algún artefacto no está en el origen. Acepta `-Origen` para leer desde otra carpeta.
+Si falta algún artefacto en el origen, el script se detiene antes de copiar. La opción `--origen` permite leer los artefactos desde otra carpeta.
 
 | Artefacto | Destino en la app | Destino en el backend |
 |---|---|---|
@@ -102,9 +102,9 @@ Falla de entrada, sin copiar nada a medias, si algún artefacto no está en el o
 | `model2.tflite` | `pd/model_unquant.tflite` | `disease/model.tflite` |
 | `model2_int8.tflite` | — | `disease/model_int8.tflite` |
 
-La asignación no es arbitraria. El segmentador y M1 se despliegan en **int8**, porque la cuantización les cuesta 0.005 de F1 o menos. M2 se despliega en **float32**, porque perdía 0.040 de F1 al cuantizarse: un coste inaceptable para la etapa que decide la categoría de afección. Esa decisión se sostiene en el notebook `13`.
+La asignación se basa en la medición del notebook `13`. El segmentador y M1 se despliegan en **int8**, porque la cuantización reduce su métrica en 0.005 o menos. M2 se despliega en **float32**, porque la cuantización reduce su F1 en 0.040 en la etapa que determina la categoría de afección.
 
-`app/assets/models/` se versiona mediante Git LFS, así que llega con el clon. **`models/` no se versiona**, porque son 270 MB de los que el backend solo carga una parte: hay que ejecutar el script tras clonar. Si falta, `python server.py` aborta al construir el registro:
+`app/assets/models/` se versiona mediante Git LFS y se obtiene al clonar. **`models/` no se versiona**, porque ocupa unos 270 MB de los que el backend solo carga una parte; el script debe ejecutarse tras clonar. Sin esa carpeta, `python server.py` se detiene al construir el registro de modelos:
 
 ```
 ValueError: Could not open '...\models\health\model_int8.tflite'.
@@ -126,6 +126,6 @@ adb shell "/data/local/tmp/benchmark_model \
 
 De la salida se leen `Inference (avg)` en microsegundos y `Overall peak memory footprint` en megabytes.
 
-## Qué esperar al reejecutar
+## Variabilidad entre ejecuciones
 
-El entrenamiento es determinista en la partición (semilla 42) pero no en el resultado: la no determinación de cuDNN y el orden de reducción en GPU introducen variación entre corridas. La desviación estándar observada entre semillas en el estudio de ablación es de unos **0.005 de F1**, y conviene interpretar cualquier diferencia menor que eso como ruido, no como efecto.
+El entrenamiento es determinista en la partición (semilla 42) pero no en el resultado: la no determinación de cuDNN y el orden de reducción en GPU introducen variación entre corridas. La desviación estándar observada entre semillas en el estudio de ablación es de unos **0.005 de F1**; las diferencias inferiores a ese valor no deben interpretarse como efectos.
