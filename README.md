@@ -10,6 +10,7 @@
     <a href="https://github.com/alejandroramirezucb/glycine-vision-dss/actions/workflows/ci.yml"><img alt="Estado de CI" src="https://github.com/alejandroramirezucb/glycine-vision-dss/actions/workflows/ci.yml/badge.svg" /></a>
     <a href="https://huggingface.co/alejandroramirezucb/glycine-vision-models"><img alt="Modelos" src="https://img.shields.io/badge/modelos-Hugging%20Face-yellow.svg" /></a>
     <a href="https://huggingface.co/datasets/alejandroramirezucb/soybean_image_dataset"><img alt="Dataset" src="https://img.shields.io/badge/dataset-Hugging%20Face-yellow.svg" /></a>
+    <a href="https://doi.org/10.5281/zenodo.25069898"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25069898.svg" /></a>
   </p>
 </div>
 
@@ -217,6 +218,7 @@ Para citar el software en la versión usada en el artículo:
   title   = {Glycine Vision DSS},
   version = {1.0.0},
   year    = {2026},
+  doi     = {10.5281/zenodo.25069899},
   url     = {https://github.com/alejandroramirezucb/glycine-vision-dss}
 }
 ```

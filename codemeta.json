@@ -18,6 +18,7 @@
   "codeRepository": "https://github.com/alejandroramirezucb/glycine-vision-dss",
   "datePublished": "2026-12-10",
   "description": "Sistema movil de apoyo al triaje fitosanitario en soya (Glycine max): segmentacion de hoja, clasificacion del estado sanitario (sana/enferma) y de la categoria de afeccion foliar, y estimacion de severidad foliar por reglas CIELab, con inferencia local con TensorFlow Lite.",
+  "identifier": "https://doi.org/10.5281/zenodo.25069899",
   "keywords": [
     "soja",
     "fitopatologia",
