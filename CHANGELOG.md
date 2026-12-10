@@ -11,6 +11,8 @@ Versión citada en el artículo *Visión computacional móvil para triaje y cuan
 
 ### Añadido
 
+- `codemeta.json`, generado desde `CITATION.cff` con `cffconvert -f codemeta -o codemeta.json`.
+- Dependencias fijadas por completo, incluidas las transitivas: `backend/requirements.in` y `training/requirements.in` declaran las directas y `requirements.txt` es el lock que genera `uv pip compile`. El de entrenamiento fija TensorFlow 2.20.0 y Keras 3.13.2, las versiones que registran los propios modelos publicados.
 - Cascada de tres modelos: segmentación hoja–fondo (U-Net ResNet50) y dos clasificadores de doble entrada, estado sanitario (EfficientNetB1) y categoría de afección foliar en cinco clases (EfficientNetB0).
 - Estimación de severidad foliar por reglas de color en CIELab, con desagregación en clorosis, necrosis y pérdida de tejido foliar.
 - Aplicación Flutter con inferencia local y orientaciones fitosanitarias complementarias que incorporan información meteorológica de Open-Meteo.
@@ -25,7 +27,7 @@ Versión citada en el artículo *Visión computacional móvil para triaje y cuan
 - `backend/tests/test_articulo.py`: pruebas de lo que el artículo afirma sobre la inferencia (intervalos de severidad, severidad como porcentaje del área foliar, Shades-of-Gray con p = 6 y ganancias en [0.6, 1.6], hoja aislada, des-cuantización, mayor componente conexa y cascada que solo ejecuta M2 y la severidad cuando M1 clasifica la hoja como enferma). La integración continua las ejecuta.
 - `scripts/costo_computacional.py`: cuenta los parámetros, mide los MACs con el perfilador de TensorFlow y toma el tamaño de los `.tflite`, y escribe `costo_computacional.csv`, que respalda la Tabla 3 del artículo.
 - `scripts/verificar_paridad.py`: comprueba que la des-cuantización del backend reproduce exactamente la del intérprete de TensorFlow Lite.
-- `scripts/desplegar_modelos.ps1`: coloca los artefactos del notebook 06 donde los esperan la app y el backend, creando los directorios que falten.
+- `scripts/desplegar_modelos.py`, en Python para que funcione igual en Windows, Linux y macOS: coloca los artefactos del notebook 06 donde los esperan la app y el backend, creando los directorios que falten.
 
 ### Cambiado
 

@@ -1,0 +1,32 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "author": [
+    {
+      "@id": "https://orcid.org/0009-0005-5329-4908",
+      "@type": "Person",
+      "familyName": "Jaldin Torrico",
+      "givenName": "Edgar"
+    },
+    {
+      "@id": "https://orcid.org/0009-0009-1517-6838",
+      "@type": "Person",
+      "familyName": "Ramirez Vallejos",
+      "givenName": "Alejandro"
+    }
+  ],
+  "codeRepository": "https://github.com/alejandroramirezucb/glycine-vision-dss",
+  "datePublished": "2026-12-10",
+  "description": "Sistema movil de apoyo al triaje fitosanitario en soya (Glycine max): segmentacion de hoja, clasificacion del estado sanitario (sana/enferma) y de la categoria de afeccion foliar, y estimacion de severidad foliar por reglas CIELab, con inferencia local con TensorFlow Lite.",
+  "keywords": [
+    "soja",
+    "fitopatologia",
+    "vision por computadora",
+    "edge AI",
+    "TensorFlow Lite"
+  ],
+  "license": "https://spdx.org/licenses/MIT",
+  "name": "Glycine Vision DSS",
+  "url": "https://github.com/alejandroramirezucb/glycine-vision-dss",
+  "version": "1.0.0"
+}
