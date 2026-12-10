@@ -63,3 +63,9 @@ training/outputs/
 *.log
 *.tmp
 /dist/
+
+# --- Manuscrito y borradores locales ---
+# El articulo publicado se enlaza por su DOI; los .docx y .pdf no se versionan.
+paper/*.docx
+paper/*.pdf
+/scratchpad/

@@ -154,7 +154,7 @@ glycine-vision-dss/
 ├── training/notebooks/   Notebooks 01–13 de reproducción
 ├── scripts/              Utilidades de validación y mantenimiento
 ├── docs/                 Tarjetas de datos y modelos, trazabilidad, arquitectura
-├── paper/                Manuscrito y figuras
+├── paper/figuras/        Figuras del artículo
 └── .github/workflows/    Integración continua
 ```
 
@@ -167,7 +167,7 @@ La implementación de referencia de la inferencia vive en `backend/inference/`: 
 | Conjunto de datos curado | [`soybean_image_dataset`](https://huggingface.co/datasets/alejandroramirezucb/soybean_image_dataset) |
 | Modelos entrenados, float32 e int8 | [`glycine-vision-models`](https://huggingface.co/alejandroramirezucb/glycine-vision-models) |
 | Resultados numéricos del artículo | [Release `v1.0-paper`](https://github.com/alejandroramirezucb/glycine-vision-dss/releases/tag/v1.0-paper) |
-| Manuscrito | [`paper/articulo-cientifico.pdf`](paper/articulo-cientifico.pdf) |
+| Artículo publicado (Revista 3i, 2026) | [doi:10.70448/revista3i.v5i2.231](https://doi.org/10.70448/revista3i.v5i2.231) |
 
 ## Uso responsable
 
