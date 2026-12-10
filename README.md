@@ -67,7 +67,7 @@ Frente a un evaluador experto sobre 60 hojas, la severidad concordó con r = 0.9
 
 En un Xiaomi 2203129G, con `benchmark_model` de TensorFlow Lite, cuatro hilos y las variantes int8 medidas por separado, la latencia media fue de 126 ms para el segmentador, 19 ms para M1 y 12 ms para M2. No es una medición extremo a extremo de la configuración que usa la aplicación, que ejecuta M2 en float32.
 
-> Estas métricas provienen de un corpus que combina ocho fuentes públicas **sin partición por procedencia**, por lo que reflejan desempeño interno del corpus y no evidencia de generalización a dominios nuevos. Cada cifra es rastreable hasta el notebook que la produce en [`docs/trazabilidad.md`](docs/trazabilidad.md).
+> Estas métricas provienen de un corpus que combina ocho fuentes públicas, con **particiones no estratificadas por procedencia**, por lo que reflejan el desempeño interno del corpus y no evidencia de generalización a dominios nuevos. Cada cifra es rastreable hasta el notebook que la produce en [`docs/trazabilidad.md`](docs/trazabilidad.md).
 
 ## Inicio rápido
 

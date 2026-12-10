@@ -83,7 +83,7 @@ La conversión a float32 conserva las métricas. La cuantización entera apenas 
 Las métricas reportadas corresponden a este preprocesamiento, que debe reproducirse con exactitud.
 
 1. **Shades-of-Gray** sobre la imagen RGB: norma de Minkowski *p* = 6, con la ganancia acotada a [0.6, 1.6].
-2. **M_seg** sobre la imagen normalizada a 256 × 256, dividida entre 255. Se conserva el mayor componente conexo.
+2. **M_seg** sobre la imagen normalizada a 256 × 256, dividida entre 255. Se conserva el mayor componente conexo y, además, los que alcanzan al menos el 15 % de su área.
 3. **Hoja aislada**: la imagen normalizada con el fondo puesto a cero según la máscara.
 4. M1 y M2 reciben la imagen normalizada y la hoja aislada **en el rango [0, 255]**. Las redes EfficientNet incluyen su propia capa de reescalado: no debe aplicarse ninguna normalización adicional.
 
